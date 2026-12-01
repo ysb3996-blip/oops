@@ -2,6 +2,10 @@
 
 English | [日本語](CHANGELOG.ja.md)
 
+## Unreleased
+
+- Added: `--all-tabs` searches the commands of every tab, open or closed, not only this one. It works with `oops`, `N`, `-n`, `err`, `pick` and `grep`, in a shell that oops does not record, and while this tab is paused. With `pick`, each line also shows the directory and, for another day, the date.
+
 ## 0.8.2 - 2026-11-28
 
 - Added: with `--print`, oops writes `oops: N secrets masked` to stderr when at least one secret was masked, so the notice is kept when stdout is redirected or piped ([#61](https://github.com/ysb3996-blip/oops/issues/61)). stdout is unchanged. Contributed by [@jay23606](https://github.com/jay23606) in [#128](https://github.com/ysb3996-blip/oops/pull/128).

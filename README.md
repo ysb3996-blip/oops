@@ -140,13 +140,14 @@ Options for `oops`, `oops N`, `oops err`, `oops pick` and `oops grep`:
 | `--json` | Write the commands as JSON to stdout, for scripts and agents |
 | `--gist` | Upload the text as a secret gist with the [GitHub CLI](https://cli.github.com) and copy its URL ([below](#--gist)) |
 | `--pick` | With `grep`, list the matches with numbers and copy the ones you type, as `oops pick` does |
+| `--all-tabs` | Search the commands of every tab, open or closed, not only this one ([below](#--all-tabs)) |
 | `--show-secrets` | Do not mask secrets and do not apply the replace table |
 
 `N` must be a positive integer. Specify the command count once, either as a positional `N` or with `-n N`; combining them or repeating `-n` is a usage error. If fewer matching commands are available, oops copies those it finds. `-n` can be combined with the formatting options above.
 
 `oops` never copies itself: if the previous command was `oops`, you get the command before it.
 
-Exit codes: `0` copied (or printed with `--print` or `--json`, or uploaded with `--gist`), `1` nothing copied (not recording, no command yet, no failed command, no command containing the text, nothing picked, paused, the clipboard command failed, or `gh` failed with `--gist`), `2` usage error.
+Exit codes: `0` copied (or printed with `--print` or `--json`, or uploaded with `--gist`), `1` nothing copied (not recording, no command yet, no failed command, no command containing the text, nothing in any tab with `--all-tabs`, nothing picked, paused, the clipboard command failed, or `gh` failed with `--gist`), `2` usage error.
 
 ### Default output
 
@@ -269,7 +270,27 @@ pick> 2
 copied: $ docker compose logs web (120 lines)
 ```
 
-The search covers this tab only. Commands are matched before masking, but what is copied or listed is masked as usual.
+The search covers this tab only; add [`--all-tabs`](#--all-tabs) to search every tab. Commands are matched before masking, but what is copied or listed is masked as usual.
+
+### `--all-tabs`
+
+The command you want ran in another tab, or in a tab you already closed. `--all-tabs` reads the logs of every tab (this one, the other open ones, and closed tabs whose logs are still kept) as one history, ordered by the time each command ended. It works with `oops`, `N`, `-n`, `err`, `pick` and `grep`, and with the formatting options:
+
+```
+$ oops err --all-tabs
+copied: $ bundle exec rspec (42 lines)
+```
+
+It also works in a shell that oops does not record, such as an editor's terminal, and while this tab is paused, since it only reads. With `pick` and `grep --pick`, each line also shows the directory the command ran in, and the date when it was not today:
+
+```
+$ oops pick --all-tabs
+1  $ make        (exit 2, 12 lines, 11/30 22:04, ~/dev/app)
+2  $ git status  (exit 0, 3 lines, 09:15, ~/dev/oops)
+pick> 1
+```
+
+A closed tab's log is kept until it is older than [`retention_days`](#configuration) (7 days by default), until the 50 MB cap removes it, or until `oops clear`.
 
 ### `oops status`
 
@@ -381,7 +402,7 @@ Masking is pattern based, so it is a safety net, not a guarantee: a secret in a 
 
 - Each recorded tab keeps one Ruby process alive (about 17 MB).
 - `sudo -s` or `su` that drops the environment starts a second, nested recording, so those commands are logged twice.
-- Only the current tab is available. A tab you closed, or an earlier tab, cannot be retrieved.
+- Without `--all-tabs`, only the current tab is searched. Commands of other and closed tabs are available with [`--all-tabs`](#--all-tabs) until their logs are deleted (`retention_days`, the 50 MB cap, or `oops clear`).
 - Via OSC 52 (SSH, or no clipboard tool), terminals limit how much can be sent at once. oops truncates to roughly 100 KB and warns. OSC 52 is a one-way escape sequence, so oops cannot tell whether the terminal accepted the copy; some terminals ignore it or ask first, and tmux needs `set -g set-clipboard on`.
 - Commands longer than 8192 characters are truncated in the recorded command line.
 - Output of full-screen apps (vim, less, tmux and so on) is not kept; it is replaced by one line. When the command line holds a single command with a plain name (letters, digits and `. _ + - /`), that line names it, such as `[git: full-screen output omitted]` for `git log` through a pager; otherwise it reads `[full-screen app output omitted]`. Lines printed before and after the full-screen part are kept.

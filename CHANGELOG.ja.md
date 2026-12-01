@@ -2,6 +2,10 @@
 
 [English](CHANGELOG.md) | 日本語
 
+## Unreleased
+
+- 追加: `--all-tabs` で、このタブだけでなく、開いている・閉じたすべてのタブのコマンドから探せるようにしました。`oops`・`N`・`-n`・`err`・`pick`・`grep` と併用でき、oops が記録していないシェルでも、このタブが一時停止中でも使えます。`pick` では、各行にディレクトリと、今日以外なら日付も出ます。
+
 ## 0.8.2 - 2026-11-28
 
 - 追加: `--print` のとき、1 件以上マスクしたら `oops: N secrets masked` を標準エラーに出すようにしました。標準出力を別のファイルやパイプに流しても、この知らせが残ります（[#61](https://github.com/ysb3996-blip/oops/issues/61)）。標準出力は変わりません。[@jay23606](https://github.com/jay23606) さんによる貢献（[#128](https://github.com/ysb3996-blip/oops/pull/128)）。
