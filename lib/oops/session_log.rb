@@ -112,7 +112,7 @@ module Oops
         nil
       end
     end
-    private_class_method :list, :remove_log
+    private_class_method :remove_log
 
     # With max_age (seconds), records that ended longer ago than that are
     # dropped from the log as new ones are appended.
