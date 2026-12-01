@@ -31,6 +31,7 @@ class CLITest < Minitest::Test
     assert_includes out.string, "-p, --print"
     assert_includes out.string, "--json"
     assert_includes out.string, "--gist"
+    assert_includes out.string, "--all-tabs"
   end
 
   def test_init_prints_snippet_with_absolute_bin
@@ -732,6 +733,67 @@ class CLICopyTest < Minitest::Test
   def test_pause_rejects_arguments
     assert_equal [2, "", "oops: usage: oops pause\n"], run_cli("pause", "now")
     refute_predicate @log, :paused?
+  end
+
+  def state_env = @env.merge("XDG_STATE_HOME" => File.join(@dir, "state"))
+
+  # Appends to another tab's log in the sessions directory of state_env.
+  def add_other_tab(cmd, output, ended:, exit: 0, cwd: @dir)
+    dir = File.join(@dir, "state", "oops", "sessions")
+    FileUtils.mkdir_p(dir)
+    @other_seq = @other_seq.to_i + 1
+    Oops::SessionLog.new(File.join(dir, "20261201-090000-4242.jsonl"))
+                    .append(Oops::Record.new(seq: @other_seq, cmd: cmd, cwd: cwd, started_at: ended, ended_at: ended,
+                                             exit: exit, output: output, dropped_bytes: 0, fullscreen: false))
+  end
+
+  def test_all_tabs_copies_the_newest_command_of_any_tab
+    add("here", "h\r\n")
+    add_other_tab("there", "t\r\n", ended: 5)
+    assert_equal [0, "copied: $ there (1 line)\n", ""], run_cli("--all-tabs", env: state_env)
+    assert_equal [0, "copied: $ here (1 line)\n", ""], run_cli(env: state_env)
+  end
+
+  def test_all_tabs_with_err_grep_and_count
+    add_other_tab("make", "boom\r\n", ended: 5, exit: 2)
+    add_other_tab("ls", "a\r\n", ended: 6)
+    assert_equal [0, "copied: $ make (1 line)\n", ""], run_cli("err", "--all-tabs", env: state_env)
+    assert_equal [0, "copied: $ make (1 line)\n", ""], run_cli("grep", "boom", "--all-tabs", env: state_env)
+    assert_equal 0, run_cli("-n", "2", "--all-tabs", env: state_env).first
+    assert_equal "```\n$ make\nboom\n(exit 2)\n\n$ ls\na\n```\n", clip
+  end
+
+  def test_all_tabs_works_without_a_recording_shell_and_while_paused
+    add_other_tab("there", "t\r\n", ended: 5)
+    assert_equal [0, "copied: $ there (1 line)\n", ""],
+                 run_cli("--all-tabs", env: state_env.except("OOPS_SESSION"))
+    @log.pause!
+    assert_equal [0, "copied: $ there (1 line)\n", ""], run_cli("--all-tabs", env: state_env)
+  end
+
+  def test_all_tabs_not_found_messages
+    assert_equal [1, "", "oops: no command found in any tab.\n"], run_cli("--all-tabs", env: state_env)
+    assert_equal [1, "", "oops: no failed command found in any tab.\n"],
+                 run_cli("err", "--all-tabs", env: state_env)
+    assert_equal [1, "", "oops: no command containing \"zzz\" found in any tab.\n"],
+                 run_cli("grep", "zzz", "--all-tabs", env: state_env)
+  end
+
+  def test_without_all_tabs_other_logs_are_not_read
+    add("here", "h\r\n")
+    add_other_tab("there", "t\r\n", ended: 5)
+    Oops::AllTabs.alias_method(:__orig_last, :last)
+    Oops::AllTabs.define_method(:last) { |*| raise "other tabs were read" }
+    assert_equal [0, "copied: $ here (1 line)\n", ""], run_cli(env: state_env)
+  ensure
+    Oops::AllTabs.alias_method(:last, :__orig_last)
+    Oops::AllTabs.remove_method(:__orig_last)
+  end
+
+  def test_all_tabs_is_a_usage_error_on_subcommands
+    %w[pause resume status clear doctor].each do |sub|
+      assert_equal 2, run_cli(sub, "--all-tabs", env: state_env).first, sub
+    end
   end
 
   private

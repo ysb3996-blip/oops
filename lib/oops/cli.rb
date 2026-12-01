@@ -46,7 +46,7 @@ module Oops
         end
 
         options = { github: false, show_secrets: false, time: false, output_only: false, print: false,
-                    json: false, gist: false }
+                    json: false, gist: false, all_tabs: false }
         count = nil
         pick = false
         parser = OptionParser.new do |o|
@@ -66,6 +66,7 @@ module Oops
           o.on("--json", "Write the commands as JSON to stdout") { options[:json] = true }
           o.on("--gist", "Upload as a secret gist (needs gh) and copy its URL") { options[:gist] = true }
           o.on("--pick", "With grep, list the matches and copy the ones you choose") { pick = true }
+          o.on("--all-tabs", "Search the logs of every tab, open or closed") { options[:all_tabs] = true }
           o.on("-v", "--version", "Print version and exit") do
             stdout.puts "oops #{VERSION}"
             return 0
@@ -140,17 +141,19 @@ module Oops
       end
 
       def copy(target, options)
-        log = recording_log
-        raise Failure, "recording is paused. Run  oops resume  first." if log.paused?
+        all_tabs = options[:all_tabs]
+        source = all_tabs ? AllTabs.new(Paths.sessions_dir(env: env)) : recording_log
+        # Reading other tabs records nothing, so a paused tab does not stop it.
+        raise Failure, "recording is paused. Run  oops resume  first." if !all_tabs && source.paused?
 
         config = Config.load(env: env)
         config.warnings.each { |w| stderr.puts "oops: warning: #{w}" }
-        records = log.last(target.count, failed_only: target.failed_only, containing: target.containing)
-        raise Failure, not_found(target) if records.empty?
+        records = source.last(target.count, failed_only: target.failed_only, containing: target.containing)
+        raise Failure, not_found(target, all_tabs: all_tabs) if records.empty?
 
         home = env["HOME"].to_s.empty? ? Dir.home : env["HOME"]
         records = pick(records, config: config, home: home, show_secrets: options[:show_secrets]) if target.pick
-        formatter = Formatter.new(config: config, home: home, **options.except(:print, :json, :gist))
+        formatter = Formatter.new(config: config, home: home, **options.except(:print, :json, :gist, :all_tabs))
         if options[:json]
           stdout.write formatter.json(records)
           return 0
@@ -177,9 +180,11 @@ module Oops
         0
       end
 
-      def not_found(target)
-        if target.containing then %(no command containing "#{target.containing}" found.)
-        elsif target.failed_only then "no failed command found."
+      def not_found(target, all_tabs: false)
+        where = all_tabs ? " in any tab" : ""
+        if target.containing then %(no command containing "#{target.containing}" found#{where}.)
+        elsif target.failed_only then "no failed command found#{where}."
+        elsif all_tabs then "no command found in any tab."
         else "no command found yet."
         end
       end
