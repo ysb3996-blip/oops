@@ -317,7 +317,7 @@ This helps most when running the command again is a bad idea:
 - It needs access you do not give the agent (production `kubectl`, an MFA session, `sudo`).
 - Its output holds tokens or keys: they are masked before the agent sees them (masking is pattern based, see [Configuration](#configuration) for what it covers).
 
-The agent reads only the tab it was started in, and only what finished before it started. To show it something new in Claude Code, quit, run the command, and come back with `claude --continue`.
+Without `--all-tabs`, the agent reads only the tab it was started in, and only what finished before it started. With [`--all-tabs`](#--all-tabs) it reads the commands of every tab, closed ones included, also those that finished after it started (masked as always). So to show it something new, run the command in another tab and ask it to use `oops -p err --all-tabs`.
 
 ### Claude Code plugin
 
