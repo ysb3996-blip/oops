@@ -17,7 +17,7 @@ class AllTabsTest < Minitest::Test
 
   # Writes records to a log whose name sorts by name_stamp.
   def log(name_stamp, *records)
-    path = File.join(@dir, "20261201-#{name_stamp}-#{100 + name_stamp.to_i % 100}.jsonl")
+    path = File.join(@dir, "20261201-#{name_stamp}-#{100 + (name_stamp.to_i % 100)}.jsonl")
     session = Oops::SessionLog.new(path)
     records.each { |r| session.append(r) }
     path

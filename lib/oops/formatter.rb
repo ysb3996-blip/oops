@@ -48,6 +48,12 @@ module Oops
       "#{JSON.pretty_generate(items)}\n"
     end
 
+    # The directory the record ran in, cleaned and masked like the command
+    # line; nil when it was not recorded.
+    def directory(record)
+      record.cwd && clean(record.cwd.to_s)
+    end
+
     private
 
     def build_block(record)
@@ -74,7 +80,7 @@ module Oops
 
     def json_item(record)
       { command: clean(record.cmd.to_s).sub(/\s+\z/, ""),
-        cwd: record.cwd && clean(record.cwd.to_s),
+        cwd: directory(record),
         exit: record.exit,
         started_at: iso_time(record.started_at),
         ended_at: iso_time(record.ended_at),

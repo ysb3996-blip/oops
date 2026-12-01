@@ -29,6 +29,27 @@ class PickerTest < Minitest::Test
     assert_equal ["1  $ ls  (exit 0, 0 lines)"], Oops::Picker.menu([record("ls", started_at: nil)], formatter)
   end
 
+  def test_menu_with_tabs_adds_the_directory_and_a_date_for_other_days
+    now = Time.new(2026, 12, 1, 12, 0)
+    older = record("make", started_at: Time.new(2026, 11, 25, 22, 4).to_i)
+    older.cwd = "/home/u/dev/x"
+    today = record("ls", started_at: Time.new(2026, 12, 1, 9, 5).to_i)
+    today.cwd = "/home/u/dev/oops"
+    unknown = record("pwd", started_at: Time.new(2026, 12, 1, 9, 6).to_i)
+    unknown.cwd = nil
+    menu = Oops::Picker.menu([older, today, unknown], formatter, tabs: true, now: now)
+    assert_equal ["1  $ make  (exit 0, 0 lines, 11/25 22:04, ~/dev/x)",
+                  "2  $ ls    (exit 0, 0 lines, 09:05, ~/dev/oops)",
+                  "3  $ pwd   (exit 0, 0 lines, 09:06)"], menu
+  end
+
+  def test_menu_without_tabs_shows_no_directory_or_date
+    older = record("make", started_at: Time.new(2026, 11, 25, 22, 4).to_i)
+    older.cwd = "/home/u/dev/x"
+    assert_equal ["1  $ make  (exit 0, 0 lines, 22:04)"],
+                 Oops::Picker.menu([older], formatter, now: Time.new(2026, 12, 1, 12, 0))
+  end
+
   def test_parse_numbers_ranges_and_commas_sorted_without_repeats
     assert_equal [1, 3], Oops::Picker.parse("3 1\n", 5)
     assert_equal [2, 3, 4, 5], Oops::Picker.parse("2-4,5 4", 5)

@@ -152,7 +152,9 @@ module Oops
         raise Failure, not_found(target, all_tabs: all_tabs) if records.empty?
 
         home = env["HOME"].to_s.empty? ? Dir.home : env["HOME"]
-        records = pick(records, config: config, home: home, show_secrets: options[:show_secrets]) if target.pick
+        if target.pick
+          records = pick(records, config: config, home: home, show_secrets: options[:show_secrets], tabs: all_tabs)
+        end
         formatter = Formatter.new(config: config, home: home, **options.except(:print, :json, :gist, :all_tabs))
         if options[:json]
           stdout.write formatter.json(records)
@@ -192,9 +194,9 @@ module Oops
       # `oops pick`: the list and the prompt go to stderr, so `oops pick -p`
       # and `--json` keep stdout for the copied text. The answer is read from
       # stdin, which also lets a script pipe the numbers in.
-      def pick(records, config:, home:, show_secrets:)
+      def pick(records, config:, home:, show_secrets:, tabs: false)
         lister = Formatter.new(config: config, home: home, show_secrets: show_secrets)
-        stderr.puts Picker.menu(records, lister)
+        stderr.puts Picker.menu(records, lister, tabs: tabs)
         stderr.print "pick> "
         stderr.flush
         answer = stdin.gets

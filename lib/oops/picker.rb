@@ -13,11 +13,16 @@ module Oops
 
     # One line per record. formatter cleans and masks the command line the
     # same way the copied text is, so a token never shows up in the list.
-    def menu(records, formatter)
+    # With tabs (--all-tabs), the commands come from several tabs, so each
+    # line also names its directory, and a command from another day than now
+    # shows its date.
+    def menu(records, formatter, tabs: false, now: Time.now)
       digits = records.size.to_s.size
       rows = records.map do |record|
         result = formatter.format([record])
-        [short(result.command_line), details(record, result.lines)]
+        parts = details(record, result.lines, now: tabs && now)
+        parts << formatter.directory(record) if tabs && record.cwd
+        [short(result.command_line), parts.join(", ")]
       end
       width = rows.map { |command, _| command.size }.max
       rows.each_with_index.map do |(command, details), i|
@@ -54,10 +59,13 @@ module Oops
       rest ? "#{first} ..." : first
     end
 
-    def details(record, lines)
+    # With now, the time gets a date when it is not on now's day.
+    def details(record, lines, now: nil)
       parts = ["exit #{record.exit}", "#{lines} #{lines == 1 ? 'line' : 'lines'}"]
-      parts << Time.at(record.started_at.to_i).strftime("%H:%M") if record.started_at
-      parts.join(", ")
+      return parts unless record.started_at
+
+      started = Time.at(record.started_at.to_i)
+      parts << started.strftime(now && [started.year, started.yday] != [now.year, now.yday] ? "%m/%d %H:%M" : "%H:%M")
     end
 
     private_class_method :positions, :short, :details

@@ -790,6 +790,13 @@ class CLICopyTest < Minitest::Test
     Oops::AllTabs.remove_method(:__orig_last)
   end
 
+  def test_all_tabs_pick_lists_the_directory_of_each_command
+    add_other_tab("make", "boom\r\n", ended: 5, exit: 2, cwd: File.join(@dir, "proj"))
+    status, out, err = run_cli("pick", "--all-tabs", env: state_env, stdin: StringIO.new("1\n"))
+    assert_equal [0, "copied: $ make (1 line)\n"], [status, out]
+    assert_match(%r{\A1  \$ make  \(exit 2, 1 line, (\d\d/\d\d )?\d\d:\d\d, ~/proj\)\npick> \n\z}, err)
+  end
+
   def test_all_tabs_is_a_usage_error_on_subcommands
     %w[pause resume status clear doctor].each do |sub|
       assert_equal 2, run_cli(sub, "--all-tabs", env: state_env).first, sub

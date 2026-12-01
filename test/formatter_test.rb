@@ -53,6 +53,14 @@ class FormatterTest < Minitest::Test
 
   def iso(seconds) = Time.at(seconds).strftime("%Y-%m-%dT%H:%M:%S%:z")
 
+  def test_directory_shortens_home_and_masks_secrets
+    r = rec(cmd: "ls", out: "")
+    r.cwd = "/Users/takeuchi/ghp_#{'a' * 36}"
+    assert_equal "~/[secret]", fmt.directory(r)
+    r.cwd = nil
+    assert_nil fmt.directory(r)
+  end
+
   def test_json_lists_cleaned_records_oldest_first
     a = rec(cmd: "export TOKEN=abc123 ", out: "\e[31m/Users/takeuchi/app\e[0m ghp_#{'a' * 36}\n\n", exit: 1)
     a.cwd = "/Users/takeuchi/app"
