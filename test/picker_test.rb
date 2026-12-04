@@ -43,6 +43,20 @@ class PickerTest < Minitest::Test
                   "3  $ pwd   (exit 0, 0 lines, 09:06)"], menu
   end
 
+  def test_menu_with_tabs_leaves_out_an_empty_directory
+    blank = record("ls", started_at: Time.new(2026, 12, 1, 9, 5).to_i)
+    blank.cwd = ""
+    assert_equal ["1  $ ls  (exit 0, 0 lines, 09:05)"],
+                 Oops::Picker.menu([blank], formatter, tabs: true, now: Time.new(2026, 12, 1, 12, 0))
+  end
+
+  def test_menu_with_tabs_keeps_a_directory_with_control_characters_on_one_line
+    odd = record("ls", started_at: Time.new(2026, 12, 1, 9, 5).to_i)
+    odd.cwd = "/home/u/a\nb\tc\rd"
+    assert_equal ['1  $ ls  (exit 0, 0 lines, 09:05, ~/a\nb\tc\rd)'],
+                 Oops::Picker.menu([odd], formatter, tabs: true, now: Time.new(2026, 12, 1, 12, 0))
+  end
+
   def test_menu_without_tabs_shows_no_directory_or_date
     older = record("make", started_at: Time.new(2026, 11, 25, 22, 4).to_i)
     older.cwd = "/home/u/dev/x"

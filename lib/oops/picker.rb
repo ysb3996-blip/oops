@@ -21,7 +21,8 @@ module Oops
       rows = records.map do |record|
         result = formatter.format([record])
         parts = details(record, result.lines, now: tabs && now)
-        parts << formatter.directory(record) if tabs && record.cwd
+        directory = tabs && formatter.directory(record, one_line: true)
+        parts << directory if directory && !directory.empty?
         [short(result.command_line), parts.join(", ")]
       end
       width = rows.map { |command, _| command.size }.max

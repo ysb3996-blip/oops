@@ -61,6 +61,15 @@ class FormatterTest < Minitest::Test
     assert_nil fmt.directory(r)
   end
 
+  def test_directory_on_one_line_escapes_control_characters_and_survives_bad_bytes
+    r = rec(cmd: "ls", out: "")
+    r.cwd = "/tmp/a\nb\e[31mc"
+    assert_equal "/tmp/a\nbc", fmt.directory(r)
+    assert_equal '/tmp/a\nbc', fmt.directory(r, one_line: true)
+    r.cwd = "/tmp/\xFF\n".dup.force_encoding(Encoding::UTF_8)
+    assert_equal "/tmp/�\\n", fmt.directory(r, one_line: true)
+  end
+
   def test_json_lists_cleaned_records_oldest_first
     a = rec(cmd: "export TOKEN=abc123 ", out: "\e[31m/Users/takeuchi/app\e[0m ghp_#{'a' * 36}\n\n", exit: 1)
     a.cwd = "/Users/takeuchi/app"

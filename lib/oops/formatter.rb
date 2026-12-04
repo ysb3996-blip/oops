@@ -49,9 +49,15 @@ module Oops
     end
 
     # The directory the record ran in, cleaned and masked like the command
-    # line; nil when it was not recorded.
-    def directory(record)
-      record.cwd && clean(record.cwd.to_s)
+    # line; nil when it was not recorded. With one_line, control characters
+    # other than escape sequences are shown as \n, \t and so on, so the
+    # directory stays on one line of a list.
+    def directory(record, one_line: false)
+      return unless record.cwd
+
+      cwd = record.cwd.to_s
+      cwd = cwd.scrub.gsub(/[[:cntrl:]&&[^\e]]/) { |char| char.dump[1..-2] } if one_line
+      clean(cwd)
     end
 
     private
