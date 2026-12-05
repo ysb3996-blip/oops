@@ -4,6 +4,7 @@ English | [日本語](CHANGELOG.ja.md)
 
 ## Unreleased
 
+- Fixed: legacy Notion integration tokens (`secret_` followed by 43 letters and digits) are masked in captured commands and output ([#15](https://github.com/ysb3996-blip/oops/issues/15)).
 - Added: `--all-tabs` searches the commands of every tab, open or closed, not only this one. It works with `oops`, `N`, `-n`, `err`, `pick` and `grep`, in a shell that oops does not record, and while this tab is paused. With `pick`, each line also shows the directory and, for another day, the date.
 
 ## 0.8.2 - 2026-11-28
