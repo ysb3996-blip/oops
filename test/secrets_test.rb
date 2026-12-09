@@ -272,6 +272,27 @@ class SecretsTest < Minitest::Test
     assert_equal ["https://hooks.slack.com/services/[secret]", 1], mask(url)
   end
 
+  def test_azure_storage_connection_strings_masked
+    key = "#{'Ab1+' * 21}xy=="
+    prefix = "DefaultEndpointsProtocol=https;AccountName=storagesample;AccountKey="
+    suffix = ";EndpointSuffix=core.windows.net"
+    conn = "#{prefix}#{key}#{suffix}"
+    expected = "#{prefix}[secret]#{suffix}"
+    assert_equal [expected, 1], mask(conn)
+    assert_equal [%(AZURE_STORAGE_CONNECTION_STRING="#{expected}"), 1],
+                 mask(%(AZURE_STORAGE_CONNECTION_STRING="#{conn}"))
+  end
+
+  def test_azure_storage_connection_string_near_misses_kept
+    [
+      "AccountKey=",
+      "DefaultEndpointsProtocol=https;AccountName=storagesample;EndpointSuffix=core.windows.net",
+      "MyAccountKeyName"
+    ].each do |text|
+      assert_equal [text, 0], mask(text)
+    end
+  end
+
   def test_authorization_token_scheme
     assert_equal ["Authorization: token [secret]", 1], mask("Authorization: token ghx123abc")
   end
@@ -348,6 +369,7 @@ class SecretsTest < Minitest::Test
      "SG.#{'A' * 22}.#{'B' * 100_000}",
      "shpat_#{'a' * 100_000}_suffix",
      "sntrys_eyJ#{'A' * 100_000}_#{'x' * 43}",
+     "DefaultEndpointsProtocol=https;AccountKey=#{'A' * 100_000};",
      "MTIzNDU2Nzg5MDEyMzQ1Njc4.Ab12Cd.#{'x' * 100_000}",
      %(ghp_"#{'a' * 100_000}"), %("'\\#{'a' * 100_000}), %(a" ),
      %(K=ghp_"#{'a' * 100_000}";), %(a"#{';' * 100_000}b)].each do |unit|
