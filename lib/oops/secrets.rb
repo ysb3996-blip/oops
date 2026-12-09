@@ -51,6 +51,8 @@ module Oops
         \.[A-Za-z0-9_-]{6,7}\.[A-Za-z0-9_-]{27,38}(?![A-Za-z0-9_-])
       /x,
       %r{hooks\.slack\.com/services/(?<secret>[A-Za-z0-9/]+)}, # Slack webhook URLs
+      # Azure Storage connection string account keys (512-bit base64).
+      %r{(?<![A-Za-z0-9_])AccountKey=(?<secret>[A-Za-z0-9+/]{86}==)(?![A-Za-z0-9+/=])},
       /\beyJ[\w-]+\.[\w-]+\.[\w-]+/, # JWT
       %r{Authorization:[ \t]*(?:Bearer|Basic|token)[ \t]+(?<secret>[\w.~+/=-]+)}i,
       # Without an END line (cut off by head, a failed command or the capture
