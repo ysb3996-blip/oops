@@ -708,6 +708,18 @@ class CLICopyTest < Minitest::Test
     assert_equal [2, "", "oops: invalid option: --head\n"], run_cli("err", "--head", "20")
   end
 
+  def test_unknown_command_suggests_the_closest_subcommand
+    assert_equal [2, "", "oops: unknown command: stauts (did you mean status?)\n"], run_cli("stauts")
+    assert_equal [2, "", "oops: unknown command: gerp (did you mean grep?)\n"], run_cli("gerp")
+    assert_equal [2, "", "oops: unknown command: er (did you mean err?)\n"], run_cli("er")
+  end
+
+  # record is started by the shell snippet, not typed, so a typo of it is never
+  # answered with a suggestion.
+  def test_unknown_command_does_not_suggest_record
+    assert_equal [2, "", "oops: unknown command: recrod\n"], run_cli("recrod")
+  end
+
   def test_time_and_output_only_options
     add("bundle exec rspec", "....F\n", exit: 1)
     stamp = Time.at(1).strftime("%Y-%m-%d %H:%M:%S %:z")

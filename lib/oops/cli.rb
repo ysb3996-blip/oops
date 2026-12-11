@@ -1,3 +1,4 @@
+require "did_you_mean"
 require "optparse"
 
 module Oops
@@ -19,7 +20,11 @@ module Oops
     # do, and anyone with a secret gist's URL can read it, so it never carries
     # unmasked secrets.
     CONFLICTS = { json: %i[github time output_only], gist: %i[show_secrets print json] }.freeze
-    private_constant :CopyTarget, :COUNT_REPEATED, :CONFLICTS
+
+    # record is left out: the shell snippet starts it, and nobody types it, so
+    # a suggestion for it would only lead people to run it by hand.
+    SUGGESTIONS = %w[init doctor pause resume status clear err pick grep].freeze
+    private_constant :CopyTarget, :COUNT_REPEATED, :CONFLICTS, :SUGGESTIONS
 
     def self.run(argv, env: ENV, stdin: $stdin, stdout: $stdout, stderr: $stderr)
       App.new(env: env, stdin: stdin, stdout: stdout, stderr: stderr).run(argv)
@@ -123,10 +128,15 @@ module Oops
         return copy_target(count: count || Picker::COUNT, pick: true) if arg == "pick"
         return copy_target(count: count || 1, failed_only: arg == "err") if arg.nil? || arg == "err"
 
-        raise UsageError, "unknown command: #{arg}" unless arg.match?(/\A[+-]?\d/)
+        raise UsageError, unknown_command(arg) unless arg.match?(/\A[+-]?\d/)
         raise UsageError, COUNT_REPEATED if count
 
         copy_target(count: positive(arg, "N"))
+      end
+
+      def unknown_command(word)
+        guess = DidYouMean::SpellChecker.new(dictionary: SUGGESTIONS).correct(word).first
+        guess ? "unknown command: #{word} (did you mean #{guess}?)" : "unknown command: #{word}"
       end
 
       def grep_target(words, count:, pick:)

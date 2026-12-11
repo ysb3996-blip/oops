@@ -5,6 +5,7 @@ English | [日本語](CHANGELOG.ja.md)
 ## Unreleased
 
 - Fixed: legacy Notion integration tokens (`secret_` followed by 43 letters and digits) are masked in captured commands and output ([#15](https://github.com/ysb3996-blip/oops/issues/15)). Contributed by [@NginxL](https://github.com/NginxL) in [#135](https://github.com/ysb3996-blip/oops/pull/135).
+- Added: a mistyped subcommand now gets the closest name, as in `oops: unknown command: stauts (did you mean status?)` ([#90](https://github.com/ysb3996-blip/oops/issues/90)). When no name is close, the message is unchanged. Contributed by [@isizono](https://github.com/isizono) in [#141](https://github.com/ysb3996-blip/oops/pull/141).
 
 ## 0.9.0 - 2026-12-07
 
