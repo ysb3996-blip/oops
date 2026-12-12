@@ -50,6 +50,9 @@ module Oops
         when "clear" then return clear(argv.drop(1))
         end
 
+        bad = argv.find { |arg| !arg.valid_encoding? }
+        raise UsageError, "argument is not valid UTF-8: #{bad.inspect}" if bad
+
         options = { github: false, show_secrets: false, time: false, output_only: false, print: false,
                     json: false, gist: false, all_tabs: false }
         count = nil

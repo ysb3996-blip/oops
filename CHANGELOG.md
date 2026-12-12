@@ -2,6 +2,10 @@
 
 English | [日本語](CHANGELOG.ja.md)
 
+## Unreleased
+
+- Fixed: an argument that is not valid UTF-8, such as `oops $'\xff\xfe'`, now gives a usage error (`oops: argument is not valid UTF-8: "\xFF\xFE"`, exit 2) instead of a Ruby backtrace ([#142](https://github.com/ysb3996-blip/oops/issues/142)).
+
 ## 0.9.1 - 2026-12-12
 
 - Added: a mistyped subcommand now gets the closest name, as in `oops: unknown command: stauts (did you mean status?)` ([#90](https://github.com/ysb3996-blip/oops/issues/90)). When no name is close, the message is unchanged. Contributed by [@isizono](https://github.com/isizono) in [#141](https://github.com/ysb3996-blip/oops/pull/141).

@@ -708,6 +708,15 @@ class CLICopyTest < Minitest::Test
     assert_equal [2, "", "oops: invalid option: --head\n"], run_cli("err", "--head", "20")
   end
 
+  def test_argument_that_is_not_valid_utf8_exits_two
+    bad = "\xff\xfe".dup.force_encoding(Encoding::UTF_8)
+    message = "oops: argument is not valid UTF-8: \"\\xFF\\xFE\"\n"
+    assert_equal [2, "", message], run_cli(bad)
+    assert_equal [2, "", message], run_cli("-n", bad)
+    assert_equal [2, "", message], run_cli("grep", bad)
+    assert_equal [2, "", message], run_cli("--", bad)
+  end
+
   def test_unknown_command_suggests_the_closest_subcommand
     assert_equal [2, "", "oops: unknown command: stauts (did you mean status?)\n"], run_cli("stauts")
     assert_equal [2, "", "oops: unknown command: gerp (did you mean grep?)\n"], run_cli("gerp")
