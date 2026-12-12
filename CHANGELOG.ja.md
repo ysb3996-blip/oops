@@ -2,6 +2,10 @@
 
 [English](CHANGELOG.md) | 日本語
 
+## Unreleased
+
+- 修正: `oops $'\xff\xfe'` のように UTF-8 として正しくない引数を渡したとき、Ruby のバックトレースではなく使い方のエラー（`oops: argument is not valid UTF-8: "\xFF\xFE"`、終了コード 2）を返すようにしました（[#142](https://github.com/ysb3996-blip/oops/issues/142)）。
+
 ## 0.9.1 - 2026-12-12
 
 - 追加: サブコマンドを打ち間違えたとき、`oops: unknown command: stauts (did you mean status?)` のように近い名前を示すようにしました（[#90](https://github.com/ysb3996-blip/oops/issues/90)）。近い名前が無いときのメッセージは変わりません。[@isizono](https://github.com/isizono) さんによる貢献（[#141](https://github.com/ysb3996-blip/oops/pull/141)）。
