@@ -2,6 +2,10 @@
 
 English | [日本語](CHANGELOG.ja.md)
 
+## Unreleased
+
+- Fixed: a `secrets:` pattern in the config that matches empty text, such as `x*`, is now skipped with a warning (`oops: warning: secret pattern "x*" matches empty text; ignored`, also shown by `oops doctor`). It used to mask the empty spot between every two characters of the copied text ([#144](https://github.com/ysb3996-blip/oops/issues/144)).
+
 ## 0.9.1 - 2026-12-12
 
 - Added: a mistyped subcommand now gets the closest name, as in `oops: unknown command: stauts (did you mean status?)` ([#90](https://github.com/ysb3996-blip/oops/issues/90)). When no name is close, the message is unchanged. Contributed by [@isizono](https://github.com/isizono) in [#141](https://github.com/ysb3996-blip/oops/pull/141).

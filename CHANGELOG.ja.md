@@ -2,6 +2,10 @@
 
 [English](CHANGELOG.md) | 日本語
 
+## Unreleased
+
+- 修正: 設定ファイルの `secrets:` に `x*` のような空の文字列にもマッチするパターンがあるとき、警告を出してそのパターンを使わないようにしました（`oops: warning: secret pattern "x*" matches empty text; ignored`。`oops doctor` にも表示されます）。これまではコピーした文字列の文字と文字の間の空の位置がすべて伏せられていました（[#144](https://github.com/ysb3996-blip/oops/issues/144)）。
+
 ## 0.9.1 - 2026-12-12
 
 - 追加: サブコマンドを打ち間違えたとき、`oops: unknown command: stauts (did you mean status?)` のように近い名前を示すようにしました（[#90](https://github.com/ysb3996-blip/oops/issues/90)）。近い名前が無いときのメッセージは変わりません。[@isizono](https://github.com/isizono) さんによる貢献（[#141](https://github.com/ysb3996-blip/oops/pull/141)）。
