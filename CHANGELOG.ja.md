@@ -2,10 +2,10 @@
 
 [English](CHANGELOG.md) | 日本語
 
-## Unreleased
+## 0.9.1 - 2026-12-12
 
-- 修正: 旧形式の Notion インテグレーショントークン（`secret_` に続く 43 文字の英数字）を、記録されたコマンドと出力でマスクするようにしました（[#15](https://github.com/ysb3996-blip/oops/issues/15)）。[@NginxL](https://github.com/NginxL) さんによる貢献（[#135](https://github.com/ysb3996-blip/oops/pull/135)）。
 - 追加: サブコマンドを打ち間違えたとき、`oops: unknown command: stauts (did you mean status?)` のように近い名前を示すようにしました（[#90](https://github.com/ysb3996-blip/oops/issues/90)）。近い名前が無いときのメッセージは変わりません。[@isizono](https://github.com/isizono) さんによる貢献（[#141](https://github.com/ysb3996-blip/oops/pull/141)）。
+- 修正: 旧形式の Notion インテグレーショントークン（`secret_` に続く 43 文字の英数字）を、記録されたコマンドと出力でマスクするようにしました（[#15](https://github.com/ysb3996-blip/oops/issues/15)）。[@NginxL](https://github.com/NginxL) さんによる貢献（[#135](https://github.com/ysb3996-blip/oops/pull/135)）。
 
 ## 0.9.0 - 2026-12-07
 
