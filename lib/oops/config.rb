@@ -75,7 +75,12 @@ module Oops
       value.each do |src|
         next @warnings << "blank secret pattern ignored" if src.to_s.strip.empty?
 
-        @secrets << Regexp.new(src.to_s)
+        regexp = Regexp.new(src.to_s)
+        # A pattern that matches empty text masks the gap between every two
+        # characters, so it is almost always a typo (* for +).
+        next @warnings << "secret pattern #{src.to_s.inspect} matches empty text; ignored" if regexp.match?("")
+
+        @secrets << regexp
       rescue RegexpError => e
         @warnings << "invalid secret pattern #{src.inspect}: #{e.message}"
       end

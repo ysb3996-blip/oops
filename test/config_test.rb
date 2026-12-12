@@ -63,6 +63,16 @@ class ConfigTest < Minitest::Test
     end
   end
 
+  def test_secret_matching_empty_text_is_skipped_with_warning
+    Dir.mktmpdir do |d|
+      File.write("#{d}/c.yml", "secrets:\n  - 'x*'\n  - '(a|)'\n  - 'ok\\d+'\n")
+      c = Oops::Config.load("#{d}/c.yml")
+      assert_equal [/ok\d+/], c.secrets
+      assert_equal ['secret pattern "x*" matches empty text; ignored',
+                    'secret pattern "(a|)" matches empty text; ignored'], c.warnings
+    end
+  end
+
   def test_wrong_types_warn_and_are_ignored
     Dir.mktmpdir do |d|
       File.write("#{d}/c.yml", "replace: [a, b]\nsecrets: nope\n")
