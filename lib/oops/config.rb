@@ -65,7 +65,15 @@ module Oops
     def apply_replace(value)
       return @warnings << "replace must be a mapping; ignored" unless value.is_a?(Hash)
 
-      pairs = value.map { |k, v| [k.to_s, v.to_s] }
+      # Replacing empty text would put the value between every two characters,
+      # so an empty key is left out with a warning, like a blank secret
+      # pattern. A ~ key is nil, which to_s also turns into "".
+      pairs = []
+      value.each do |k, v|
+        next @warnings << "blank replace key ignored" if k.to_s.empty?
+
+        pairs << [k.to_s, v.to_s]
+      end
       @replace = pairs.sort_by { |k, _| -k.length }.to_h
     end
 

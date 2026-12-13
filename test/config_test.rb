@@ -34,6 +34,30 @@ class ConfigTest < Minitest::Test
     end
   end
 
+  def test_blank_replace_key_warns_and_is_skipped
+    Dir.mktmpdir do |d|
+      File.write("#{d}/c.yml", "replace:\n  \"\": laptop\n  ab: x\n")
+      c = Oops::Config.load("#{d}/c.yml")
+      assert_equal({ "ab" => "x" }, c.replace)
+      assert_equal ["blank replace key ignored"], c.warnings
+
+      File.write("#{d}/c.yml", "replace:\n  ~: laptop\n  ab: x\n")
+      c = Oops::Config.load("#{d}/c.yml")
+      assert_equal({ "ab" => "x" }, c.replace)
+      assert_equal ["blank replace key ignored"], c.warnings
+    end
+  end
+
+  # A key made of spaces is real text to replace, so it is kept.
+  def test_space_replace_key_is_kept
+    Dir.mktmpdir do |d|
+      File.write("#{d}/c.yml", "replace:\n  \" \": _\n")
+      c = Oops::Config.load("#{d}/c.yml")
+      assert_equal({ " " => "_" }, c.replace)
+      assert_empty c.warnings
+    end
+  end
+
   def test_broken_yaml_warns_and_uses_defaults
     Dir.mktmpdir do |d|
       File.write("#{d}/c.yml", "replace: [unclosed")

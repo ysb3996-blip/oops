@@ -7,6 +7,7 @@ English | [日本語](CHANGELOG.ja.md)
 - Fixed: a `secrets:` pattern in the config that matches empty text, such as `x*`, is now skipped with a warning (`oops: warning: secret pattern "x*" matches empty text; ignored`, also shown by `oops doctor`). It used to mask the empty spot between every two characters of the copied text ([#144](https://github.com/ysb3996-blip/oops/issues/144)). Contributed by [@MentalOfCrow](https://github.com/MentalOfCrow) in [#151](https://github.com/ysb3996-blip/oops/pull/151).
 - Fixed: a `secrets:` pattern that matches only a zero-width position, such as `(?=a)` or `\b`, no longer puts `[secret]` between the characters of the copied text or counts those spots as secrets ([#154](https://github.com/ysb3996-blip/oops/issues/154)).
 - Fixed: an argument that is not valid UTF-8, such as `oops $'\xff\xfe'`, now gives a usage error (`oops: argument is not valid UTF-8: "\xFF\xFE"`, exit 2) instead of a Ruby backtrace ([#142](https://github.com/ysb3996-blip/oops/issues/142)). Contributed by [@MentalOfCrow](https://github.com/MentalOfCrow) in [#152](https://github.com/ysb3996-blip/oops/pull/152).
+- Fixed: an empty key under `replace:` in the config, such as `"": laptop` or `~: laptop`, is now skipped with a warning (`oops: warning: blank replace key ignored`, also shown by `oops doctor`). It used to be dropped silently, so `oops doctor` reported the config as ok ([#155](https://github.com/ysb3996-blip/oops/issues/155)).
 
 ## 0.9.1 - 2026-12-12
 
