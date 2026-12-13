@@ -5,6 +5,7 @@ English | [日本語](CHANGELOG.ja.md)
 ## Unreleased
 
 - Fixed: a `secrets:` pattern in the config that matches empty text, such as `x*`, is now skipped with a warning (`oops: warning: secret pattern "x*" matches empty text; ignored`, also shown by `oops doctor`). It used to mask the empty spot between every two characters of the copied text ([#144](https://github.com/ysb3996-blip/oops/issues/144)).
+- Fixed: a `secrets:` pattern that matches only a zero-width position, such as `(?=a)` or `\b`, no longer puts `[secret]` between the characters of the copied text or counts those spots as secrets ([#154](https://github.com/ysb3996-blip/oops/issues/154)).
 
 ## 0.9.1 - 2026-12-12
 

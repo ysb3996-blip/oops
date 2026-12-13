@@ -68,6 +68,15 @@ class SecretsTest < Minitest::Test
   def test_extra_pattern = assert_equal ["[secret]", 1], Oops::Secrets.mask("sk_live_abc", extra: [/sk_live_\w+/])
   def test_count_zero_when_clean = assert_equal ["hello", 0], mask("hello")
 
+  def test_zero_width_extra_pattern_leaves_the_text_alone
+    assert_equal ["banana split", 0], Oops::Secrets.mask("banana split", extra: [/(?=a)/, /\b/])
+  end
+
+  def test_extra_pattern_that_can_match_empty_text_still_masks_a_token
+    assert_equal ["echo [secret] done", 1],
+                 Oops::Secrets.mask("echo tok_ABCDEFGHIJKLMNOPQRST done", extra: [/(tok_[A-Z]{20})?/])
+  end
+
   def test_invalid_utf8_does_not_raise
     text, count = mask("token=abc \xFF\xFE ok")
     assert_equal 1, count

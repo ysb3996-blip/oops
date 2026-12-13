@@ -97,7 +97,11 @@ module Oops
     def mask(text, extra: [])
       out, count = mask_split_tokens(text.scrub)
       (extra + BUILTIN).each do |pattern|
-        out = out.gsub(pattern) do
+        out = out.gsub(pattern) do |found|
+          # A secret has at least one character; an empty match, such as from
+          # (?=a) or \b, would put a placeholder between characters.
+          next found if found.empty?
+
           count += 1
           replacement(Regexp.last_match)
         end

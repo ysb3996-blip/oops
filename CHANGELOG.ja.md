@@ -5,6 +5,7 @@
 ## Unreleased
 
 - 修正: 設定ファイルの `secrets:` に `x*` のような空の文字列にもマッチするパターンがあるとき、警告を出してそのパターンを使わないようにしました（`oops: warning: secret pattern "x*" matches empty text; ignored`。`oops doctor` にも表示されます）。これまではコピーした文字列の文字と文字の間の空の位置がすべて伏せられていました（[#144](https://github.com/ysb3996-blip/oops/issues/144)）。
+- 修正: `(?=a)` や `\b` のように幅ゼロの位置にだけマッチする `secrets:` のパターンが、コピーした文字列の文字と文字の間に `[secret]` を入れたり、その位置を伏せた件数に数えたりしないようにしました（[#154](https://github.com/ysb3996-blip/oops/issues/154)）。
 
 ## 0.9.1 - 2026-12-12
 
