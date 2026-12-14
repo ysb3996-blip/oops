@@ -323,12 +323,11 @@ class SecretsTest < Minitest::Test
     assert_equal ["docker login -u me -p [secret] r.io", 1], mask("docker login -u me -p hunter2 r.io")
   end
 
-  # Guards against quadratic matching; bounds are loose to avoid flakiness.
   def test_keyword_stuffed_lines_stay_linear
     ["key" * 30_000, "x.pwd." * 5_000, "token_" * 20_000, "curl " * 40_000, "mysql " * 40_000,
      "docker login " * 20_000, "a" * 200_000,
      "a@1." * 50_000, "a.b@" * 50_000].each do |text|
-      assert_operator elapsed { mask(text) }, :<, 2.0
+      assert_linear_masking(text)
     end
   end
 
@@ -364,7 +363,6 @@ class SecretsTest < Minitest::Test
     assert_equal [%(grep -E 'sk-[a-z]+' "#{'x' * 30}"), 0], mask(%(grep -E 'sk-[a-z]+' "#{'x' * 30}"))
   end
 
-  # Guards against quadratic matching; bounds are loose to avoid flakiness.
   def test_long_single_line_inputs_stay_linear
     ['password="', 'token="a" ', '{"api_key": "abc123","name":"x"},', "dop_v1_#{'a' * 63} ",
      "hf_#{'A' * 100_000}",
@@ -378,14 +376,23 @@ class SecretsTest < Minitest::Test
      "MTIzNDU2Nzg5MDEyMzQ1Njc4.Ab12Cd.#{'x' * 100_000}",
      %(ghp_"#{'a' * 100_000}"), %("'\\#{'a' * 100_000}), %(a" ),
      %(K=ghp_"#{'a' * 100_000}";), %(a"#{';' * 100_000}b)].each do |unit|
-      small = unit * (500_000 / unit.size)
-      big = unit * (2_000_000 / unit.size)
-      assert_operator elapsed { mask(small) }, :<, 2.0
-      assert_operator elapsed { mask(big) }, :<, 8.0
+      assert_linear_masking(unit * (500_000 / unit.size))
     end
   end
 
   private
+
+  # Guards against quadratic matching. Four times the input takes about four
+  # times as long when masking is linear and about sixteen times when it is
+  # quadratic, so the check compares the two runs: fixed seconds would depend
+  # on how fast the machine is. The extra quarter second absorbs timer and GC
+  # noise when both runs are short.
+  def assert_linear_masking(text)
+    once = elapsed { mask(text) }
+    four_times = elapsed { mask(text * 4) }
+    assert_operator four_times, :<, (once * 8) + 0.25,
+                    "#{text[0, 20].inspect}...: #{once.round(3)}s, then #{four_times.round(3)}s for 4x the input"
+  end
 
   def elapsed
     start = Process.clock_gettime(Process::CLOCK_MONOTONIC)
