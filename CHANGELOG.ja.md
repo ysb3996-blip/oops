@@ -6,10 +6,11 @@
 
 - 追加: `oops --json`: 各項目の `secrets_masked` はコマンドと出力でマスクした秘密情報の件数です。`--show-secrets` を指定すると常に `0` になります（[#91](https://github.com/ysb3996-blip/oops/issues/91)）。[@victorhobdev](https://github.com/victorhobdev) さんによる貢献（[#167](https://github.com/ysb3996-blip/oops/pull/167)）。
 - 修正: `oops init` に未対応のシェル名を渡したとき、名前を引用符で囲み、制御文字をエスケープして端末にそのまま表示するようにしました（[#156](https://github.com/ysb3996-blip/oops/issues/156)）。[@victorhobdev](https://github.com/victorhobdev) さんによる貢献（[#163](https://github.com/ysb3996-blip/oops/pull/163)）。
+- 修正: 知らないコマンド、余分な引数、オプションの誤り（知らないオプションなど）、`grep` で見つからなかった文字列のメッセージで、`oops init` と同じく、打たれた文字を引用符で囲み、制御文字をエスケープして表示するようにしました。引数に含まれるエスケープシーケンスが端末に届かなくなります（`oops: unknown command: "\e[31mclera"`）（[#164](https://github.com/ysb3996-blip/oops/issues/164)）。
 - 修正: 設定ファイルの `secrets:` に `x*` のような空の文字列にもマッチするパターンがあるとき、警告を出してそのパターンを使わないようにしました（`oops: warning: secret pattern "x*" matches empty text; ignored`。`oops doctor` にも表示されます）。これまではコピーした文字列の文字と文字の間の空の位置がすべて伏せられていました（[#144](https://github.com/ysb3996-blip/oops/issues/144)）。[@MentalOfCrow](https://github.com/MentalOfCrow) さんによる貢献（[#151](https://github.com/ysb3996-blip/oops/pull/151)）。
 - 修正: `(?=a)` や `\b` のように幅ゼロの位置にだけマッチする `secrets:` のパターンが、コピーした文字列の文字と文字の間に `[secret]` を入れたり、その位置を伏せた件数に数えたりしないようにしました（[#154](https://github.com/ysb3996-blip/oops/issues/154)）。
 - 修正: `oops $'\xff\xfe'` のように UTF-8 として正しくない引数を渡したとき、Ruby のバックトレースではなく使い方のエラー（`oops: argument is not valid UTF-8: "\xFF\xFE"`、終了コード 2）を返すようにしました（[#142](https://github.com/ysb3996-blip/oops/issues/142)）。[@MentalOfCrow](https://github.com/MentalOfCrow) さんによる貢献（[#152](https://github.com/ysb3996-blip/oops/pull/152)）。
-- 修正: `oops clera --dry-run` のように、打ち間違えたサブコマンドの後ろに本来のサブコマンドのオプションが続くとき、`oops: invalid option: --dry-run` ではなく打ち間違えたコマンドのほうを伝えるようにしました（`oops: unknown command: clera (did you mean clear?)`）。`oops err --head 20` のように既知の語や数の後ろでは、これまでどおり知らないオプションとして伝えます（[#147](https://github.com/ysb3996-blip/oops/issues/147)）。
+- 修正: `oops clera --dry-run` のように、打ち間違えたサブコマンドの後ろに本来のサブコマンドのオプションが続くとき、`oops: invalid option: --dry-run` ではなく打ち間違えたコマンドのほうを伝えるようにしました（`oops: unknown command: "clera" (did you mean clear?)`）。`oops err --head 20` のように既知の語や数の後ろでは、これまでどおり知らないオプションとして伝えます（[#147](https://github.com/ysb3996-blip/oops/issues/147)）。
 
 ## 0.9.1 - 2026-12-12
 

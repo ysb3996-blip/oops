@@ -88,7 +88,7 @@ module Oops
         check_conflicts(options)
         copy(copy_target, options)
       rescue OptionParser::ParseError => e
-        stderr.puts "oops: #{mistyped_command(argv) || e.message}"
+        stderr.puts "oops: #{mistyped_command(argv) || parse_error(e)}"
         2
       rescue UsageError => e
         stderr.puts "oops: #{e.message}"
@@ -128,7 +128,7 @@ module Oops
       def target(args, count:, pick:)
         return grep_target(args.drop(1), count: count, pick: pick) if args.first == "grep"
         raise UsageError, "--pick works only with grep; use  oops pick  for the last commands" if pick
-        raise UsageError, "unexpected argument: #{args[1]}" if args.size > 1
+        raise UsageError, "unexpected argument: #{args[1].inspect}" if args.size > 1
 
         arg = args.first
         return copy_target(count: count || Picker::COUNT, pick: true) if arg == "pick"
@@ -154,9 +154,13 @@ module Oops
         unknown_command(word)
       end
 
+      def parse_error(error)
+        "#{error.reason}: #{error.args.map(&:inspect).join(' ')}"
+      end
+
       def unknown_command(word)
         guess = DidYouMean::SpellChecker.new(dictionary: SUGGESTIONS).correct(word).first
-        guess ? "unknown command: #{word} (did you mean #{guess}?)" : "unknown command: #{word}"
+        guess ? "unknown command: #{word.inspect} (did you mean #{guess}?)" : "unknown command: #{word.inspect}"
       end
 
       def grep_target(words, count:, pick:)
@@ -214,7 +218,7 @@ module Oops
 
       def not_found(target, all_tabs: false)
         where = all_tabs ? " in any tab" : ""
-        if target.containing then %(no command containing "#{target.containing}" found#{where}.)
+        if target.containing then "no command containing #{target.containing.inspect} found#{where}."
         elsif target.failed_only then "no failed command found#{where}."
         elsif all_tabs then "no command found in any tab."
         else "no command found yet."
