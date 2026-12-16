@@ -215,7 +215,7 @@ class CLICopyTest < Minitest::Test
 
   def test_pick_takes_no_positional_count
     add("c1", "one\r\n")
-    assert_equal [2, "", "oops: unexpected argument: 3\n"], run_cli("pick", "3")
+    assert_equal [2, "", "oops: unexpected argument: \"3\"\n"], run_cli("pick", "3")
   end
 
   def test_grep_copies_the_newest_command_whose_command_or_output_contains_the_text
@@ -250,6 +250,7 @@ class CLICopyTest < Minitest::Test
   def test_grep_without_a_match_or_without_text
     add("ls", "a\r\n")
     assert_equal [1, "", "oops: no command containing \"zzz\" found.\n"], run_cli("grep", "zzz")
+    assert_equal [1, "", "oops: no command containing \"\\e[31mzzz\" found.\n"], run_cli("grep", "\e[31mzzz")
     assert_equal [2, "", "oops: oops grep needs the text to search for\n"], run_cli("grep")
     assert_equal [2, "", "oops: oops grep needs the text to search for\n"], run_cli("grep", "")
     assert_equal [2, "", "oops: --pick works only with grep; use  oops pick  for the last commands\n"],
@@ -309,7 +310,7 @@ class CLICopyTest < Minitest::Test
     status, out, err = run_cli("-n")
     assert_equal 2, status
     assert_empty out
-    assert_match(/missing argument: -n/, err)
+    assert_match(/missing argument: "-n"/, err)
     refute File.exist?(@clip)
   end
 
@@ -711,10 +712,22 @@ class CLICopyTest < Minitest::Test
   end
 
   def test_unknown_command_and_extra_arguments_exit_two
-    assert_equal [2, "", "oops: unknown command: frobnicate\n"], run_cli("frobnicate")
-    assert_equal [2, "", "oops: unexpected argument: err\n"], run_cli("3", "err")
-    assert_equal [2, "", "oops: invalid option: --tail\n"], run_cli("--tail", "50")
-    assert_equal [2, "", "oops: invalid option: --head\n"], run_cli("err", "--head", "20")
+    assert_equal [2, "", "oops: unknown command: \"frobnicate\"\n"], run_cli("frobnicate")
+    assert_equal [2, "", "oops: unexpected argument: \"err\"\n"], run_cli("3", "err")
+    assert_equal [2, "", "oops: invalid option: \"--tail\"\n"], run_cli("--tail", "50")
+    assert_equal [2, "", "oops: invalid option: \"--head\"\n"], run_cli("err", "--head", "20")
+  end
+
+  # What the user typed is shown with inspect, so an escape sequence in it
+  # does not reach the terminal.
+  def test_unknown_command_and_extra_arguments_show_control_characters_escaped
+    assert_equal [2, "", "oops: unknown command: \"\\e[31mclera\"\n"], run_cli("\e[31mclera")
+    assert_equal [2, "", "oops: unexpected argument: \"\\e[31mx\"\n"], run_cli("3", "\e[31mx")
+    assert_equal [2, "", "oops: invalid option: \"--\\e[31mx\"\n"], run_cli("--\e[31mx")
+  end
+
+  def test_needless_argument_shows_the_option_escaped
+    assert_equal [2, "", "oops: needless argument: \"--print=\\e[31mx\"\n"], run_cli("--print=\e[31mx")
   end
 
   def test_argument_that_is_not_valid_utf8_exits_two
@@ -727,31 +740,31 @@ class CLICopyTest < Minitest::Test
   end
 
   def test_unknown_command_suggests_the_closest_subcommand
-    assert_equal [2, "", "oops: unknown command: stauts (did you mean status?)\n"], run_cli("stauts")
-    assert_equal [2, "", "oops: unknown command: gerp (did you mean grep?)\n"], run_cli("gerp")
-    assert_equal [2, "", "oops: unknown command: er (did you mean err?)\n"], run_cli("er")
+    assert_equal [2, "", "oops: unknown command: \"stauts\" (did you mean status?)\n"], run_cli("stauts")
+    assert_equal [2, "", "oops: unknown command: \"gerp\" (did you mean grep?)\n"], run_cli("gerp")
+    assert_equal [2, "", "oops: unknown command: \"er\" (did you mean err?)\n"], run_cli("er")
   end
 
   # The option parser fails before the first word is checked, so the mistyped
   # command is reported rather than an option that belongs to the intended one.
   def test_unknown_command_is_reported_before_an_invalid_option
-    assert_equal [2, "", "oops: unknown command: clera (did you mean clear?)\n"], run_cli("clera", "--dry-run")
-    assert_equal [2, "", "oops: unknown command: stauts (did you mean status?)\n"], run_cli("stauts", "--bogus")
-    assert_equal [2, "", "oops: unknown command: recrod\n"], run_cli("recrod", "--dry-run")
-    assert_equal [2, "", "oops: unknown command: clera (did you mean clear?)\n"], run_cli("clera", "-n")
+    assert_equal [2, "", "oops: unknown command: \"clera\" (did you mean clear?)\n"], run_cli("clera", "--dry-run")
+    assert_equal [2, "", "oops: unknown command: \"stauts\" (did you mean status?)\n"], run_cli("stauts", "--bogus")
+    assert_equal [2, "", "oops: unknown command: \"recrod\"\n"], run_cli("recrod", "--dry-run")
+    assert_equal [2, "", "oops: unknown command: \"clera\" (did you mean clear?)\n"], run_cli("clera", "-n")
   end
 
   # A known word, a count or a leading option keeps the parser's message.
   def test_invalid_option_after_a_known_word_or_count_is_still_reported
-    assert_equal [2, "", "oops: invalid option: --dry-run\n"], run_cli("err", "--dry-run")
-    assert_equal [2, "", "oops: invalid option: --dry-run\n"], run_cli("3", "--dry-run")
-    assert_equal [2, "", "oops: invalid option: --dry-run\n"], run_cli("--dry-run", "clera")
+    assert_equal [2, "", "oops: invalid option: \"--dry-run\"\n"], run_cli("err", "--dry-run")
+    assert_equal [2, "", "oops: invalid option: \"--dry-run\"\n"], run_cli("3", "--dry-run")
+    assert_equal [2, "", "oops: invalid option: \"--dry-run\"\n"], run_cli("--dry-run", "clera")
   end
 
   # record is started by the shell snippet, not typed, so a typo of it is never
   # answered with a suggestion.
   def test_unknown_command_does_not_suggest_record
-    assert_equal [2, "", "oops: unknown command: recrod\n"], run_cli("recrod")
+    assert_equal [2, "", "oops: unknown command: \"recrod\"\n"], run_cli("recrod")
   end
 
   def test_time_and_output_only_options
