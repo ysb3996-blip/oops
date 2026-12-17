@@ -173,7 +173,9 @@ module Oops
       "clip.exe" => ["clip.exe"]
     }.freeze
 
-    DEFAULT_WHICH = ->(cmd) { system("command -v #{cmd} >/dev/null 2>&1") }
+    DEFAULT_WHICH = lambda do |cmd|
+      system("sh", "-c", 'command -v "$1" >/dev/null 2>&1', "sh", cmd)
+    end
 
     module_function
 

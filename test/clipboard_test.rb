@@ -12,6 +12,11 @@ end
 Tempfile.singleton_class.prepend(FailingTempfileCreate)
 
 class ClipboardTest < Minitest::Test
+  def test_default_lookup_treats_the_program_name_as_one_argument
+    assert Oops::Clipboard::DEFAULT_WHICH.call("sh")
+    refute Oops::Clipboard::DEFAULT_WHICH.call("sh --version")
+  end
+
   def detect(setting = "auto", env: {}, which: ->(_) { true }, platform: "x86_64-linux", proc_version: "")
     Oops::Clipboard.detect(setting, env: env, which: which, platform: platform, proc_version: proc_version)
   end

@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- 修正: クリップボードに設定したコマンドの先頭のプログラムが `PATH` にない場合、`oops doctor` が通知するようになりました ([#146](https://github.com/ysb3996-blip/oops/issues/146))。
+
 - 修正: `oops init` に未対応のシェル名を渡したとき、名前を引用符で囲み、制御文字をエスケープして端末にそのまま表示するようにしました（[#156](https://github.com/ysb3996-blip/oops/issues/156)）。[@victorhobdev](https://github.com/victorhobdev) さんによる貢献（[#163](https://github.com/ysb3996-blip/oops/pull/163)）。
 - 修正: 設定ファイルの `secrets:` に `x*` のような空の文字列にもマッチするパターンがあるとき、警告を出してそのパターンを使わないようにしました（`oops: warning: secret pattern "x*" matches empty text; ignored`。`oops doctor` にも表示されます）。これまではコピーした文字列の文字と文字の間の空の位置がすべて伏せられていました（[#144](https://github.com/ysb3996-blip/oops/issues/144)）。[@MentalOfCrow](https://github.com/MentalOfCrow) さんによる貢献（[#151](https://github.com/ysb3996-blip/oops/pull/151)）。
 - 修正: `(?=a)` や `\b` のように幅ゼロの位置にだけマッチする `secrets:` のパターンが、コピーした文字列の文字と文字の間に `[secret]` を入れたり、その位置を伏せた件数に数えたりしないようにしました（[#154](https://github.com/ysb3996-blip/oops/issues/154)）。

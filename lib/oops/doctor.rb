@@ -78,8 +78,12 @@ module Oops
       end
 
       def clipboard_line
-        backend = Clipboard.detect(config.clipboard, env: env, which: which)
-        "clipboard: #{backend.name}"
+        setting = config.clipboard.to_s.strip
+        backend = Clipboard.detect(setting, env: env, which: which)
+        line = "clipboard: #{backend.name}"
+        return line if setting.empty? || %w[auto true false osc52].include?(setting) || which.call(backend.name)
+
+        "#{line} (not found on PATH)"
       rescue StandardError => e
         "clipboard: unknown (#{e.message})"
       end

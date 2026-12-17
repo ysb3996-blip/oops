@@ -65,6 +65,16 @@ class DoctorTest < Minitest::Test
     assert_includes out, "log writable: no"
   end
 
+  def test_doctor_checks_the_first_program_of_an_explicit_clipboard_command
+    path = File.join(@dir, "config.yml")
+    { "xclip" => "xclip (not found on PATH)",
+      "no-such-copy-tool --copy" => "no-such-copy-tool (not found on PATH)",
+      "pbcopy | missing" => "pbcopy", "osc52" => "osc52" }.each do |command, expected|
+      File.write(path, "clipboard: #{command}\n")
+      assert_includes report(config: Oops::Config.new(path)), "clipboard: #{expected}\n"
+    end
+  end
+
   def test_clipboard_true_is_auto_without_a_warning
     path = File.join(@dir, "c.yml")
     File.write(path, "clipboard: true\n")
