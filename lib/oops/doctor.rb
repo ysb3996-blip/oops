@@ -42,11 +42,22 @@ module Oops
         lines = []
         state = File.file?(session) ? session : "#{session} - log file missing"
         lines << "recording: yes (#{state})"
+        lines << recorder_line(session)
         lines << terminal_line(env["OOPS_TTY"].to_s, tty.to_s)
         status = read_status(session)
         lines << "log writable: #{status == 'ok' ? 'yes' : 'no'} (#{status.empty? ? 'no status file' : status})"
         lines << "paused: #{File.exist?("#{session}.paused") ? 'yes' : 'no'}"
         lines
+      end
+
+      def recorder_line(session)
+        version = File.read("#{session}.version", 128).to_s.strip
+        return "recorder: unknown" unless version.match?(/\A[0-9A-Za-z.+-]+\z/)
+        return "recorder: #{version}" if version == VERSION
+
+        "recorder: #{version} (this oops is #{VERSION}; open a new tab to use it)"
+      rescue SystemCallError, IOError
+        "recorder: unknown"
       end
 
       def terminal_line(recorded, here)

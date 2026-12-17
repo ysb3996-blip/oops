@@ -50,6 +50,17 @@ class DoctorTest < Minitest::Test
     assert_includes out, "sessions: 1 log, 1.0 MB\n", "sidecar files are not counted"
   end
 
+  def test_reports_recorder_version_and_suggests_a_new_tab_only_on_mismatch
+    log = File.join(@dir, "a.jsonl")
+    File.write(log, "")
+    env = @env.merge("OOPS_SESSION" => log)
+    assert_includes report(env), "recorder: unknown\n"
+    File.write("#{log}.version", Oops::VERSION)
+    assert_includes report(env), "recorder: #{Oops::VERSION}\n"
+    File.write("#{log}.version", "0.1.0")
+    assert_includes report(env), "recorder: 0.1.0 (this oops is #{Oops::VERSION}; open a new tab to use it)\n"
+  end
+
   def test_reports_log_error_from_status_file
     log = File.join(@dir, "b.jsonl")
     File.write(log, "")

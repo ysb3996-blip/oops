@@ -24,6 +24,16 @@ class RecorderTest < Minitest::Test
     "#{start}#{output}#{Oops::Marker.end(seq: seq, exit: exit_status)}"
   end
 
+  def test_open_session_writes_recorder_version
+    Dir.mktmpdir do |dir|
+      recorder = Oops::Recorder.new(["sh"], env: { "XDG_STATE_HOME" => dir })
+      recorder.send(:open_session)
+      log = Dir.glob("#{dir}/**/*.jsonl").fetch(0)
+      assert_equal Oops::VERSION, File.read("#{log}.version")
+      assert_equal "ok", File.read("#{log}.status")
+    end
+  end
+
   def test_filter_with_failing_log_still_forwards_output
     errors = []
     log = FailingLog.new(0)

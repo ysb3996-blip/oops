@@ -151,6 +151,7 @@ module Oops
       max_age = retention_seconds
       rotate_logs(dir, max_age)
       File.open(@session_path, File::WRONLY | File::CREAT | File::APPEND, 0o600, &:itself)
+      write_sidecar("version", VERSION)
       write_status("ok")
       SessionLog.new(@session_path, max_age: max_age)
     rescue StandardError => e
@@ -164,7 +165,7 @@ module Oops
     def discard_session
       return unless @session_path
 
-      [@session_path, "#{@session_path}.status"].each do |f|
+      [@session_path, "#{@session_path}.status", "#{@session_path}.version"].each do |f|
         File.delete(f)
       rescue SystemCallError
         nil
@@ -184,9 +185,13 @@ module Oops
     end
 
     def write_status(text)
+      write_sidecar("status", text)
+    end
+
+    def write_sidecar(suffix, text)
       return unless @session_path && File.directory?(File.dirname(@session_path))
 
-      File.open("#{@session_path}.status", File::WRONLY | File::CREAT | File::TRUNC, 0o600) do |f|
+      File.open("#{@session_path}.#{suffix}", File::WRONLY | File::CREAT | File::TRUNC, 0o600) do |f|
         f.write(text)
       end
     rescue SystemCallError, IOError

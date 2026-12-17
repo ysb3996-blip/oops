@@ -257,6 +257,7 @@ class SessionLogTest < Minitest::Test
       File.write("#{d}/20260101-000000-1.jsonl", "x" * 10)
       File.write("#{d}/20260101-000000-1.jsonl.paused", "")
       File.write("#{d}/20260101-000000-1.jsonl.status", "")
+      File.write("#{d}/20260101-000000-1.jsonl.version", "")
       File.write("#{d}/other.jsonl", "x" * 100)
       File.write("#{d}/20260102-000000-2.jsonl", "x" * 10)
       Oops::SessionLog.rotate!(d, max_bytes: 5, alive: ->(pid, _) { pid == 2 })
