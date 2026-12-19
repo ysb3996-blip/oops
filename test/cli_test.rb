@@ -421,10 +421,23 @@ class CLICopyTest < Minitest::Test
     assert_equal "oops: echo failed (exit 3): nope\n", err
   end
 
+  def test_osc52_write_failure_points_to_print
+    add("c1", "one\r\n")
+    backend = Oops::Clipboard::Osc52.new(tty: File.join(@dir, "missing", "tty"))
+    with_detect(->(*, **) { backend }) do
+      status, out, err = run_cli
+      assert_equal [1, ""], [status, out]
+      assert_match(/osc52: cannot write/, err)
+      assert_includes err, "Use oops --print"
+    end
+  end
+
   def test_no_clipboard_tool_message
     add("c1", "one\r\n")
     with_detect(->(*, **) {}) do
-      assert_equal [1, "", "oops: no clipboard tool found (tried pbcopy, wl-copy, xclip, xsel, clip.exe, OSC 52).\n"],
+      message = "oops: no clipboard tool found (tried pbcopy, wl-copy, xclip, xsel, clip.exe, OSC 52). " \
+                "Use oops --print to write the text to stdout instead.\n"
+      assert_equal [1, "", message],
                    run_cli
     end
   end
@@ -573,6 +586,7 @@ class CLICopyTest < Minitest::Test
       status, out, err = run_cli("--gist", env: env)
       assert_equal [0, "gist: https://gist.github.com/someone/abc123 (1 line)\n"], [status, out]
       assert_match(/\Aoops: warning: the URL was not copied: no clipboard tool found/, err)
+      refute_includes err, "--print"
     end
   end
 

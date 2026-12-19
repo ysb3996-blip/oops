@@ -11,6 +11,7 @@ module Oops
     class Failure < StandardError; end
 
     NO_CLIPBOARD = "no clipboard tool found (tried pbcopy, wl-copy, xclip, xsel, clip.exe, OSC 52).".freeze
+    PRINT_HINT = "Use oops --print to write the text to stdout instead.".freeze
     POSITIVE_INTEGER = /\A\d+\z/
     CopyTarget = Data.define(:count, :failed_only, :pick, :containing)
     COUNT_REPEATED = "specify the command count only once (N or -n)".freeze
@@ -201,11 +202,13 @@ module Oops
         end
 
         backend = Clipboard.detect(config.clipboard, env: env)
-        raise Failure, NO_CLIPBOARD if backend.nil?
+        raise Failure, "#{NO_CLIPBOARD} #{PRINT_HINT}" if backend.nil?
 
         begin
           backend.copy(result.text)
         rescue Clipboard::Error => e
+          raise Failure, "#{e.message}. #{PRINT_HINT}" if backend.is_a?(Clipboard::Osc52)
+
           raise Failure, e.message
         end
         stdout.puts "copied: $ #{report_command(result.command_line)} (#{report_counts(result)})"

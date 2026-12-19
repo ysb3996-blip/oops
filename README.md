@@ -375,7 +375,7 @@ retention_days: 7   # delete commands older than this many days; false keeps the
 - Replacements and masking are applied at the moment you copy; the recorded log stays untouched, so a config change also affects earlier commands.
 - `replace` keys are applied longest first and are case-sensitive.
 - Unknown keys produce a warning and are ignored. A broken YAML file produces a warning and oops carries on without a config.
-- With `clipboard: auto`, oops tries `pbcopy` on macOS, `clip.exe` on WSL, `wl-copy` on Wayland, `xclip` or `xsel` on X11, and falls back to the OSC 52 terminal escape sequence (also used over SSH). `oops doctor` shows which one it picked.
+- With `clipboard: auto`, oops tries `pbcopy` on macOS, `clip.exe` on WSL, `wl-copy` on Wayland, `xclip` or `xsel` on X11, and falls back to the OSC 52 terminal escape sequence (also used over SSH). `oops doctor` shows which one it picked. Use `oops --print` to write the text to stdout if copying fails.
 - `retention_days` (default 7) counts from the last time a closed tab wrote its log. Old logs are deleted when a tab starts recording. A tab that stays open also drops commands older than that from its own log when a command finishes (at most once an hour), so a tab that runs nothing keeps them until its next command. With `false`, logs stay until the 50 MB limit removes them.
 - A custom `clipboard:` command runs in its own process group with a 5 second timeout, so it must not read from or configure the terminal (no password prompts, no `stty`); Ctrl-C during a copy does not reach it.
 
@@ -405,7 +405,7 @@ Masking is pattern based, so it is a safety net, not a guarantee: a secret in a 
 - Each recorded tab keeps one Ruby process alive (about 17 MB).
 - `sudo -s` or `su` that drops the environment starts a second, nested recording, so those commands are logged twice.
 - Without `--all-tabs`, only the current tab is searched. Commands of other and closed tabs are available with [`--all-tabs`](#--all-tabs) until their logs are deleted (`retention_days`, the 50 MB cap, or `oops clear`).
-- Via OSC 52 (SSH, or no clipboard tool), terminals limit how much can be sent at once. oops truncates to roughly 100 KB and warns. OSC 52 is a one-way escape sequence, so oops cannot tell whether the terminal accepted the copy; some terminals ignore it or ask first, and tmux needs `set -g set-clipboard on`.
+- Via OSC 52 (SSH, or no clipboard tool), terminals limit how much can be sent at once. oops truncates to roughly 100 KB and warns. OSC 52 is a one-way escape sequence, so oops cannot tell whether the terminal accepted the copy; some terminals ignore it or ask first, and tmux needs `set -g set-clipboard on`. Use `oops --print` to write the text to stdout if copying fails.
 - Commands longer than 8192 characters are truncated in the recorded command line.
 - Output of full-screen apps (vim, less, tmux and so on) is not kept; it is replaced by one line. When the command line holds a single command with a plain name (letters, digits and `. _ + - /`), that line names it, such as `[git: full-screen output omitted]` for `git log` through a pager; otherwise it reads `[full-screen app output omitted]`. Lines printed before and after the full-screen part are kept.
 - A command line that starts with a space is recorded in zsh but dropped in bash (bash does not save it to history, which is where oops reads the command).
