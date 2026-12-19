@@ -155,7 +155,9 @@ module Oops
       end
 
       def parse_error(error)
-        "#{error.reason}: #{error.args.map(&:inspect).join(' ')}"
+        shown = "#{error.reason}: #{error.args.map(&:inspect).join(' ')}"
+        # Keep OptionParser's spelling hint ("Did you mean?  json").
+        shown + error.message.delete_prefix("#{error.reason}: #{error.args.join(' ')}")
       end
 
       def unknown_command(word)

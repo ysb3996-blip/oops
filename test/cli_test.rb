@@ -718,12 +718,15 @@ class CLICopyTest < Minitest::Test
     assert_equal [2, "", "oops: invalid option: \"--head\"\n"], run_cli("err", "--head", "20")
   end
 
-  # What the user typed is shown with inspect, so an escape sequence in it
-  # does not reach the terminal.
+  # An escape sequence in an argument must not reach the terminal.
   def test_unknown_command_and_extra_arguments_show_control_characters_escaped
     assert_equal [2, "", "oops: unknown command: \"\\e[31mclera\"\n"], run_cli("\e[31mclera")
     assert_equal [2, "", "oops: unexpected argument: \"\\e[31mx\"\n"], run_cli("3", "\e[31mx")
     assert_equal [2, "", "oops: invalid option: \"--\\e[31mx\"\n"], run_cli("--\e[31mx")
+  end
+
+  def test_misspelled_option_keeps_the_spelling_hint
+    assert_equal [2, "", "oops: invalid option: \"--jsn\"\nDid you mean?  json\n"], run_cli("--jsn")
   end
 
   def test_needless_argument_shows_the_option_escaped
