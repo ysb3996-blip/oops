@@ -59,6 +59,31 @@ class DoctorTest < Minitest::Test
     assert_includes out, "paused: no\n"
   end
 
+  # The status file, the config and the environment can hold any bytes; an
+  # escape sequence in one must not reach the terminal.
+  def test_control_characters_in_values_are_shown_escaped
+    log = File.join(@dir, "c.jsonl")
+    File.write(log, "")
+    File.write("#{log}.status", "log-error: \e]0;title\a\nnext")
+    path = File.join(@dir, "c.yml")
+    File.write(path, %(clipboard: "\\e[31mmycopy"\n"\\e[2Jkey": 1\n))
+    out = report(@env.merge("OOPS_SESSION" => log, "__OOPS_SHELL_VERSION" => "5.9\e[0m"),
+                 config: Oops::Config.new(path))
+    assert_includes out, "log writable: no (log-error: \\e]0;title\\a\\nnext)\n"
+    assert_includes out, "clipboard: \\e[31mmycopy\n"
+    assert_includes out, "(unknown key: \\e[2Jkey)\n"
+    assert_includes out, "shell: zsh 5.9\\e[0m, hooks: missing\n"
+    refute_match(/[\e\a]/, out)
+  end
+
+  def test_c1_control_characters_and_invalid_utf8_are_shown_escaped
+    log = File.join(@dir, "d.jsonl")
+    File.write(log, "")
+    File.binwrite("#{log}.status", "log-error: \u009B31m \xFF".b)
+    out = report(@env.merge("OOPS_SESSION" => log))
+    assert_includes out, "log writable: no (log-error: \\u009B31m \uFFFD)\n"
+  end
+
   def test_tolerates_missing_session_file
     out = report(@env.merge("OOPS_SESSION" => File.join(@dir, "gone.jsonl")))
     assert_includes out, "log file missing"

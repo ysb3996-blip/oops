@@ -28,7 +28,7 @@ module Oops
         lines << sessions_line
         lines << "ruby: #{RUBY_VERSION} (#{RUBY_PLATFORM})"
         lines.concat(warnings)
-        "#{lines.join("\n")}\n"
+        "#{lines.map { |line| printable(line) }.join("\n")}\n"
       end
 
       private
@@ -57,9 +57,16 @@ module Oops
       end
 
       def read_status(session)
-        File.read("#{session}.status").strip
+        File.read("#{session}.status").scrub.strip
       rescue SystemCallError, IOError
         ""
+      end
+
+      # The values come from the environment, the config and files on disk, so
+      # a control character in one is shown as \e, \n and so on; an escape
+      # sequence would otherwise act on the terminal.
+      def printable(line)
+        line.scrub.gsub(/[[:cntrl:]]/) { |char| char.dump[1..-2] }
       end
 
       def shell_line
