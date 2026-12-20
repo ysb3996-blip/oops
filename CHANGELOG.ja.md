@@ -2,7 +2,7 @@
 
 [English](CHANGELOG.md) | 日本語
 
-## Unreleased
+## 0.9.2 - 2026-12-20
 
 - 追加: `oops --json`: 各項目の `secrets_masked` はコマンドと出力でマスクした秘密情報の件数です。`--show-secrets` を指定すると常に `0` になります（[#91](https://github.com/ysb3996-blip/oops/issues/91)）。[@victorhobdev](https://github.com/victorhobdev) さんによる貢献（[#167](https://github.com/ysb3996-blip/oops/pull/167)）。
 - 修正: `oops init` に未対応のシェル名を渡したとき、名前を引用符で囲み、制御文字をエスケープして端末にそのまま表示するようにしました（[#156](https://github.com/ysb3996-blip/oops/issues/156)）。[@victorhobdev](https://github.com/victorhobdev) さんによる貢献（[#163](https://github.com/ysb3996-blip/oops/pull/163)）。

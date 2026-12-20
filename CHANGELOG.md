@@ -2,7 +2,7 @@
 
 English | [日本語](CHANGELOG.ja.md)
 
-## Unreleased
+## 0.9.2 - 2026-12-20
 
 - Added: `oops --json`: Each item's `secrets_masked` counts secrets masked in its command and output. It is zero with `--show-secrets` ([#91](https://github.com/ysb3996-blip/oops/issues/91)). Contributed by [@victorhobdev](https://github.com/victorhobdev) in [#167](https://github.com/ysb3996-blip/oops/pull/167).
 - Fixed: `oops init` now quotes unsupported shell names and escapes control characters so the terminal displays them literally ([#156](https://github.com/ysb3996-blip/oops/issues/156)). Contributed by [@victorhobdev](https://github.com/victorhobdev) in [#163](https://github.com/ysb3996-blip/oops/pull/163).
