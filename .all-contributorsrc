@@ -132,6 +132,15 @@
       "contributions": [
         "code"
       ]
+    },
+    {
+      "login": "lejeprince",
+      "name": "PRINCE ELEJE",
+      "avatar_url": "https://avatars.githubusercontent.com/u/20159067?v=4",
+      "profile": "https://github.com/lejeprince",
+      "contributions": [
+        "code"
+      ]
     }
   ],
   "commitType": "docs"
