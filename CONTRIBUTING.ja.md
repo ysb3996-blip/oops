@@ -42,7 +42,7 @@ bundle exec rake && gem build oops-cli.gemspec
 プルリクエストを出す前に:
 
 - **先にテストを書き**、正しい理由で失敗することを確認してください。バグ修正には、修正なしでは失敗するテストが必要です。
-- 上の 2 つのコマンドを実行してください（`rake` がテストと rubocop を実行します）。CI は Ubuntu と macOS で、Ruby 3.3・3.4・4.0 を使って実行します。
+- 上の 2 つのコマンドを実行してください（`rake` がテストと rubocop を実行します）。CI は、Ubuntu では Ruby 3.3・3.4・4.0、macOS では Ruby 4.0 で実行します。マージ後の `main` では、macOS の Ruby 3.3 でも実行します。
 - **自分で動作確認をして、その結果をプルリクエストに貼ってください。** 貼るものは「[プルリクエストに必ず貼るもの](#プルリクエストに必ず貼るもの)」のとおりです。
 - 1 つのプルリクエストは、1 つの変更にしてください。説明には「なぜ」を書いてください。
 - コミットメッセージは短く、`type(scope): summary` の形にします。例: `fix(ansi): keep words apart when a UI places them with cursor column jumps`。よく使う type は `fix`、`feat`、`docs`、`test`、`style`、`refactor` です。

@@ -42,7 +42,7 @@ bundle exec rake && gem build oops-cli.gemspec
 Before you open the pull request:
 
 - **Write the test first** and watch it fail for the right reason. Bug fixes need a test that fails without the fix.
-- Run both commands above (`rake` runs the tests and rubocop). CI runs them on Ubuntu and macOS with Ruby 3.3, 3.4 and 4.0.
+- Run both commands above (`rake` runs the tests and rubocop). CI runs them on Ubuntu with Ruby 3.3, 3.4 and 4.0, and on macOS with Ruby 4.0. After a merge, `main` also runs Ruby 3.3 on macOS.
 - **Verify it yourself and paste the result into the pull request**, as listed in [What every pull request must include](#what-every-pull-request-must-include).
 - Keep each pull request to one change. Explain *why* in the description.
 - Commit messages are short and in the form `type(scope): summary`, for example `fix(ansi): keep words apart when a UI places them with cursor column jumps`. Common types: `fix`, `feat`, `docs`, `test`, `style`, `refactor`.

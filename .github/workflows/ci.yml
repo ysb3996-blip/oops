@@ -29,6 +29,10 @@ jobs:
         exclude:
           - os: macos-latest
             ruby: "3.4"
+          # A job that never gets a runner marks the whole run as failed, so
+          # pull requests use one macOS job and main runs both.
+          - os: macos-latest
+            ruby: ${{ github.event_name == 'pull_request' && '3.3' || '3.4' }}
     steps:
       - uses: actions/checkout@v7
       - name: Install zsh and fish
