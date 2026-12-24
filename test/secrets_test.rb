@@ -234,6 +234,20 @@ class SecretsTest < Minitest::Test
     end
   end
 
+  def test_rubygems_api_keys_masked
+    token = "rubygems_#{'a1b2c3d4' * 6}"
+    assert_equal ["[secret]", 1], mask(token)
+    assert_equal ["credential [secret] set", 1], mask("credential #{token} set")
+  end
+
+  def test_rubygems_api_key_near_misses_kept
+    token = "rubygems_#{'a1b2c3d4' * 6}"
+    ["rubygems_#{'a' * 47}", "rubygems_#{'a' * 49}", "rubygems_#{'g' * 48}",
+     "rubygems_mfa_required", "pre#{token}", "#{token}_suffix"].each do |text|
+      assert_equal [text, 0], mask(text)
+    end
+  end
+
   def test_shopify_access_tokens_masked
     %w[shpat shpca shppa].each do |prefix|
       token = "#{prefix}_#{'Ab12' * 8}"
@@ -372,6 +386,7 @@ class SecretsTest < Minitest::Test
      "secret_#{'A' * 100_000}",
      "SG.#{'A' * 22}.#{'B' * 100_000}",
      "shpat_#{'a' * 100_000}_suffix",
+     "rubygems_#{'a' * 100_000}_suffix",
      "sntrys_eyJ#{'A' * 100_000}_#{'x' * 43}",
      "MTIzNDU2Nzg5MDEyMzQ1Njc4.Ab12Cd.#{'x' * 100_000}",
      %(ghp_"#{'a' * 100_000}"), %("'\\#{'a' * 100_000}), %(a" ),
