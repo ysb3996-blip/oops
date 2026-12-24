@@ -2,7 +2,7 @@
 
 [English](CHANGELOG.md) | 日本語
 
-## Unreleased
+## 0.10.0 - 2026-12-24
 
 - 追加: `--all-tabs` を付けた `oops pick` と `oops grep` が、開発サーバーのように別のタブでまだ動いているコマンドも探すようになりました。止めずにエラーをコピーできます。終了コードの代わりに `running` と付きます。出力の末尾 256 KB を約 1 秒ごとに保存します。`oops`・`N`・`-n`・`err` は、これまでどおり動いているコマンドを飛ばします。更新前から開いているタブは、開き直す必要があります（[#175](https://github.com/ysb3996-blip/oops/issues/175)）。[@isizono](https://github.com/isizono) さんの提案（[#158](https://github.com/ysb3996-blip/oops/discussions/158)）。
 - 追加: `oops --json`: 各項目に `running` を足しました。まだ終わっていないコマンドは `true` で、`exit` と `ended_at` は `null` です（[#175](https://github.com/ysb3996-blip/oops/issues/175)）。

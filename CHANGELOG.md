@@ -2,7 +2,7 @@
 
 English | [日本語](CHANGELOG.ja.md)
 
-## Unreleased
+## 0.10.0 - 2026-12-24
 
 - Added: `oops pick` and `oops grep` with `--all-tabs` also find commands that are still running in another tab, such as a dev server, so you can copy an error without stopping it. They are marked `running` in place of the exit code. The last 256 KB of the output are saved about once a second; `oops`, `N`, `-n` and `err` skip running commands as before. Tabs that were already open need to be reopened after the update ([#175](https://github.com/ysb3996-blip/oops/issues/175)). Suggested by [@isizono](https://github.com/isizono) in [#158](https://github.com/ysb3996-blip/oops/discussions/158).
 - Added: `oops --json`: each item has `running`, which is `true` for a command that has not finished; its `exit` and `ended_at` are `null` ([#175](https://github.com/ysb3996-blip/oops/issues/175)).
