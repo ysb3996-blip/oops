@@ -563,6 +563,9 @@ rbenv rehash                         # rbenv を使う場合のみ
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/Moaz-Khur"><img src="https://avatars.githubusercontent.com/u/368934845?v=4&size=80" width="80px" height="80px" alt="Moaz"/><br /><sub><b>Moaz</b></sub></a><br /><a href="https://github.com/ysb3996-blip/oops/commits?author=Moaz-Khur" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/lejeprince"><img src="https://avatars.githubusercontent.com/u/20159067?v=4&size=80" width="80px" height="80px" alt="PRINCE ELEJE"/><br /><sub><b>PRINCE ELEJE</b></sub></a><br /><a href="https://github.com/ysb3996-blip/oops/commits?author=lejeprince" title="Code">💻</a></td>
     </tr>
+    <tr>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/kanalia7355"><img src="https://avatars.githubusercontent.com/u/176662401?v=4&size=80" width="80px" height="80px" alt="金糸雀"/><br /><sub><b>金糸雀</b></sub></a><br /><a href="https://github.com/ysb3996-blip/oops/commits?author=kanalia7355" title="Code">💻</a></td>
+    </tr>
   </tbody>
 </table>
 
