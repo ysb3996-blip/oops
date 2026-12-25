@@ -9,6 +9,7 @@
 - 追加: `oops doctor` が `PATH` 上のすべての `oops` を順に並べ、いま動いているものに `(this one)` を付けるようにしました。古い `oops` が先にあるときに気づけます（[#57](https://github.com/ysb3996-blip/oops/issues/57)）。[@lejeprince](https://github.com/lejeprince) さんによる貢献（[#191](https://github.com/ysb3996-blip/oops/pull/191)）。
 - 修正: クリップボードの道具が無いときや、OSC 52 で端末に書き込めないとき、エラーで `oops --print` を案内するようにしました（[#60](https://github.com/ysb3996-blip/oops/issues/60)）。[@victorhobdev](https://github.com/victorhobdev) さんによる貢献（[#168](https://github.com/ysb3996-blip/oops/pull/168)）。
 - 修正: `oops doctor` と、タブが記録されていないときの案内が、ログインシェル（`$SHELL`）ではなく、oops を読み込んだシェルに合わせて表示されるようにしました。ログインシェルが zsh でも、fish のタブなら fish と表示されます（[#48](https://github.com/ysb3996-blip/oops/issues/48)）。[@lejeprince](https://github.com/lejeprince) さんによる貢献（[#193](https://github.com/ysb3996-blip/oops/pull/193)）。
+- 修正: `--gist` が、`gh` が大きな出力を読む前に止まったときや、`gh` の終了後もそこから起動されたプロセスが残っているときに、制限時間を超えて待たないようにしました。
 - ドキュメント: 1 行で `;`・`&&`・`||` でつないだコマンドは 1 つのコマンドとして記録され、終了コードは最後に実行されたコマンドのものになることを README に書きました（[#7](https://github.com/ysb3996-blip/oops/issues/7)）。[@lejeprince](https://github.com/lejeprince) さんによる貢献（[#192](https://github.com/ysb3996-blip/oops/pull/192)）。
 - ドキュメント: README にアンインストールの節を足しました。すべてのインストール方法に対応しています（[#148](https://github.com/ysb3996-blip/oops/issues/148)）。[@lejeprince](https://github.com/lejeprince) さんによる貢献（[#194](https://github.com/ysb3996-blip/oops/pull/194)）。
 

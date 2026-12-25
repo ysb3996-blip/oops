@@ -33,6 +33,23 @@ class GistTest < Minitest::Test
     assert_operator Process.clock_gettime(Process::CLOCK_MONOTONIC) - started, :<, 5
   end
 
+  # A text larger than the pipe buffer blocks the write until gh reads it.
+  def test_gh_that_hangs_before_reading_a_large_text_is_killed
+    env = gh("exec sleep 30")
+    started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    error = assert_raises(Oops::Gist::Error) { create(env, text: "x" * 1_000_000, timeout: 0.3) }
+    assert_equal "gh timed out after 0.3s", error.message
+    assert_operator Process.clock_gettime(Process::CLOCK_MONOTONIC) - started, :<, 5
+  end
+
+  # The gist exists once gh exits with 0, so its URL must not be lost.
+  def test_a_process_gh_leaves_behind_does_not_delay_the_url
+    env = gh('cat > /dev/null; sleep 8 & echo "https://gist.github.com/a/1"')
+    started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    assert_equal "https://gist.github.com/a/1", create(env)
+    assert_operator Process.clock_gettime(Process::CLOCK_MONOTONIC) - started, :<, 5
+  end
+
   # gh exits before reading stdin; writing a large text then hits a closed
   # pipe, which must not hide gh's own error.
   def test_gh_that_does_not_read_stdin

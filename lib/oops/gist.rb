@@ -13,6 +13,8 @@ module Oops
     TIMEOUT = 30
     # gh --version only reads its own files, so oops doctor can wait less.
     VERSION_TIMEOUT = 5
+    # Seconds to wait for the rest of the output after gh has exited.
+    DRAIN_TIMEOUT = 1
     NO_GH = "--gist needs the GitHub CLI (gh). Install it from https://cli.github.com " \
             "and run  gh auth login  once.".freeze
     NOT_LOGGED_IN = "gh is not logged in to GitHub. Run  gh auth login  first.".freeze
@@ -42,24 +44,44 @@ module Oops
     def capture(argv, text, env, timeout)
       spawn_env = env["PATH"] ? { "PATH" => env["PATH"] } : {}
       Open3.popen3(spawn_env, *argv, pgroup: true) do |stdin, stdout, stderr, wait|
-        readers = [Thread.new { stdout.read }, Thread.new { stderr.read }]
-        begin
-          stdin.write(text)
-        rescue Errno::EPIPE
-          nil
-        end
-        stdin.close
+        outputs = Array.new(2) { "".b }
+        readers = [stdout, stderr].zip(outputs).map { |io, output| Thread.new { drain(io, output) } }
+        # In a thread because a text larger than the pipe buffer blocks until
+        # gh reads it, which would keep the timeout from starting.
+        writer = Thread.new { feed(stdin, text) }
         unless wait.join(timeout)
           kill_group(wait.pid)
-          readers.each(&:kill)
+          [writer, *readers].each(&:kill)
           raise Error, "gh timed out after #{timeout}s"
         end
-        [readers[0].value.to_s, readers[1].value.to_s, wait.value]
+        # A process that gh left running can hold the pipes open, so the end
+        # of the output may never come.
+        deadline = now + DRAIN_TIMEOUT
+        readers.each { |reader| reader.join([deadline - now, 0].max) }
+        [writer, *readers].each(&:kill).each(&:join)
+        [*outputs.map { |output| output.force_encoding(Encoding.default_external) }, wait.value]
       end
     rescue Errno::ENOENT
       raise NotFound, NO_GH
     rescue SystemCallError, IOError => e
       raise Error, "gh: #{e.message}"
+    end
+
+    def feed(io, text)
+      io.write(text)
+      io.close
+    rescue SystemCallError, IOError
+      nil
+    end
+
+    def drain(io, output)
+      loop { output << io.readpartial(65_536) }
+    rescue SystemCallError, IOError
+      nil
+    end
+
+    def now
+      Process.clock_gettime(Process::CLOCK_MONOTONIC)
     end
 
     def kill_group(pid)
@@ -77,6 +99,6 @@ module Oops
       last ? "gh gist create failed: #{last}" : "gh gist create failed"
     end
 
-    private_class_method :capture, :kill_group, :failure_message
+    private_class_method :capture, :feed, :drain, :now, :kill_group, :failure_message
   end
 end
