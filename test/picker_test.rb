@@ -25,6 +25,21 @@ class PickerTest < Minitest::Test
     assert_includes menu[2], "$ for f in * ..."
   end
 
+  def test_menu_lines_up_commands_by_terminal_columns
+    menu = Oops::Picker.menu([record("git status"), record("echo \"\u65E5\u672C\u8A9E\""),
+                              record("echo \u{1F389}\u{1F389}"), record("echo caf\u0065\u0301")], formatter)
+    assert_equal ["1  $ git status     (exit 0, 0 lines, 19:30)",
+                  "2  $ echo \"\u65E5\u672C\u8A9E\"  (exit 0, 0 lines, 19:30)",
+                  "3  $ echo \u{1F389}\u{1F389}      (exit 0, 0 lines, 19:30)",
+                  "4  $ echo caf\u0065\u0301      (exit 0, 0 lines, 19:30)"], menu
+  end
+
+  def test_menu_cuts_a_long_wide_command_by_columns_without_splitting_a_character
+    menu = Oops::Picker.menu([record("echo #{"\u65E5" * 60}"), record("echo x#{"\u{1F1EF}\u{1F1F5}" * 30}")], formatter)
+    assert_includes menu[0], "$ echo #{"\u65E5" * 26}...  ("
+    assert_includes menu[1], "$ echo x#{"\u{1F1EF}\u{1F1F5}" * 25}... "
+  end
+
   def test_menu_without_a_start_time_leaves_the_time_out
     assert_equal ["1  $ ls  (exit 0, 0 lines)"], Oops::Picker.menu([record("ls", started_at: nil)], formatter)
   end
