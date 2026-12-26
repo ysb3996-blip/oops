@@ -4,8 +4,8 @@ English | [日本語](CHANGELOG.ja.md)
 
 ## Unreleased
 
-- Docs: the README says that `--json` and `--gist` also work with `pick`, `grep` and `--all-tabs` ([#184](https://github.com/ysb3996-blip/oops/issues/184)).
-- Docs: both README demos now have expandable text versions so you can read and copy the commands and output at your own pace ([#189](https://github.com/ysb3996-blip/oops/issues/189)).
+- Docs: the README says that `--json` and `--gist` also work with `pick`, `grep` and `--all-tabs` ([#184](https://github.com/ysb3996-blip/oops/issues/184)). Contributed by [@Kartikey22196](https://github.com/Kartikey22196) in [#206](https://github.com/ysb3996-blip/oops/pull/206).
+- Docs: both README demos now have expandable text versions so you can read and copy the commands and output at your own pace ([#189](https://github.com/ysb3996-blip/oops/issues/189)). Contributed by [@jeremyjpj0916](https://github.com/jeremyjpj0916) in [#204](https://github.com/ysb3996-blip/oops/pull/204).
 - Fixed: RubyGems API keys (`rubygems_` followed by 48 hexadecimal digits) are now masked as secrets, like npm tokens ([#185](https://github.com/ysb3996-blip/oops/issues/185)). Contributed by [@kanalia7355](https://github.com/kanalia7355) in [#197](https://github.com/ysb3996-blip/oops/pull/197).
 - Added: an unknown key in the config that is close to a known one now names it, as a mistyped subcommand does: `unknown key: clipbord (did you mean clipboard?)`, on stderr when copying and in `oops doctor`. When nothing is close, the warning is unchanged ([#145](https://github.com/ysb3996-blip/oops/issues/145)). Contributed by [@MentalOfCrow](https://github.com/MentalOfCrow) in [#178](https://github.com/ysb3996-blip/oops/pull/178).
 - Added: `github_collapse_lines` in the config sets how many lines an output may have before `--github` folds it. The default is still 30; `0` always folds and `false` never folds ([#89](https://github.com/ysb3996-blip/oops/issues/89)). Contributed by [@lejeprince](https://github.com/lejeprince) in [#190](https://github.com/ysb3996-blip/oops/pull/190).

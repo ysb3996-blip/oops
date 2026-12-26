@@ -4,8 +4,8 @@
 
 ## Unreleased
 
-- ドキュメント: `--json` と `--gist` が `pick`・`grep`・`--all-tabs` とも併用できることを README に書きました（[#184](https://github.com/ysb3996-blip/oops/issues/184)）。
-- ドキュメント: README の 2 つのデモに、コマンドと出力を自分のペースで読んだりコピーしたりできる折りたたみ式のテキスト版を追加しました（[#189](https://github.com/ysb3996-blip/oops/issues/189)）。
+- ドキュメント: `--json` と `--gist` が `pick`・`grep`・`--all-tabs` とも併用できることを README に書きました（[#184](https://github.com/ysb3996-blip/oops/issues/184)）。[@Kartikey22196](https://github.com/Kartikey22196) さんによる貢献（[#206](https://github.com/ysb3996-blip/oops/pull/206)）。
+- ドキュメント: README の 2 つのデモに、コマンドと出力を自分のペースで読んだりコピーしたりできる折りたたみ式のテキスト版を追加しました（[#189](https://github.com/ysb3996-blip/oops/issues/189)）。[@jeremyjpj0916](https://github.com/jeremyjpj0916) さんによる貢献（[#204](https://github.com/ysb3996-blip/oops/pull/204)）。
 - 修正: RubyGems APIキー（`rubygems_` のあとに16進48桁）も、npmトークンと同じように秘密情報として伏せるようにしました（[#185](https://github.com/ysb3996-blip/oops/issues/185)）。[@kanalia7355](https://github.com/kanalia7355) さんによる貢献（[#197](https://github.com/ysb3996-blip/oops/pull/197)）。
 - 追加: 設定ファイルの知らないキーが既知のキーに近いとき、サブコマンドの打ち間違いと同じように、そのキーを示すようにしました（`unknown key: clipbord (did you mean clipboard?)`。コピー時の標準エラーと `oops doctor` に表示されます）。近いキーが無いときの警告はこれまでどおりです（[#145](https://github.com/ysb3996-blip/oops/issues/145)）。[@MentalOfCrow](https://github.com/MentalOfCrow) さんによる貢献（[#178](https://github.com/ysb3996-blip/oops/pull/178)）。
 - 追加: 設定ファイルの `github_collapse_lines` で、`--github` が出力を折りたたむ行数を変えられるようにしました。標準は 30 行のままで、`0` なら常に折りたたみ、`false` なら折りたたみません（[#89](https://github.com/ysb3996-blip/oops/issues/89)）。[@lejeprince](https://github.com/lejeprince) さんによる貢献（[#190](https://github.com/ysb3996-blip/oops/pull/190)）。
