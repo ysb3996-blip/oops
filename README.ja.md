@@ -660,6 +660,7 @@ rbenv rehash                         # rbenv を使う場合のみ
     <tr>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/kanalia7355"><img src="https://avatars.githubusercontent.com/u/176662401?v=4&size=80" width="80px" height="80px" alt="金糸雀"/><br /><sub><b>金糸雀</b></sub></a><br /><a href="https://github.com/ysb3996-blip/oops/commits?author=kanalia7355" title="Code">💻</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://josuebarros.com/about"><img src="https://avatars.githubusercontent.com/u/65570767?v=4&size=80" width="80px" height="80px" alt="Josué Barros"/><br /><sub><b>Josué Barros</b></sub></a><br /><a href="https://github.com/ysb3996-blip/oops/commits?author=joshbarros" title="Tests">⚠️</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/jeremyjpj0916"><img src="https://avatars.githubusercontent.com/u/31913027?v=4&size=80" width="80px" height="80px" alt="jeremyjpj0916"/><br /><sub><b>jeremyjpj0916</b></sub></a><br /><a href="https://github.com/ysb3996-blip/oops/commits?author=jeremyjpj0916" title="Documentation">📖</a></td>
     </tr>
   </tbody>
 </table>
