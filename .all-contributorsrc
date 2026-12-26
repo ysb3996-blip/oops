@@ -150,6 +150,15 @@
       "contributions": [
         "code"
       ]
+    },
+    {
+      "login": "joshbarros",
+      "name": "Josué Barros",
+      "avatar_url": "https://avatars.githubusercontent.com/u/65570767?v=4",
+      "profile": "https://josuebarros.com/about",
+      "contributions": [
+        "test"
+      ]
     }
   ],
   "commitType": "docs"
