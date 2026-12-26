@@ -8,6 +8,64 @@
 
 ![デモ: テストが失敗し、oops がコマンドと出力をコピーし、コメント行と pbpaste でクリップボードの中身(コードブロック)を見せる。続いて cat .env、oops で API キーが [secret] になる](docs/demo.gif)
 
+<details>
+<summary>同じデモをテキストで読む</summary>
+
+````console
+$ ruby test_user.rb --seed 7
+Run options: --seed 7
+
+# Running:
+
+F
+
+Finished in 0.000280s, 3571.4288 runs/s, 3571.4288 assertions/s.
+
+  1) Failure:
+UserTest#test_full_name [test_user.rb:10]:
+Expected: "Taro Yamada"
+  Actual: "Taro"
+
+1 runs, 1 assertions, 1 failures, 0 errors, 0 skips
+$ oops
+copied: $ ruby test_user.rb --seed 7 (14 lines)
+$ # what oops put on the clipboard:
+$ pbpaste
+```
+$ ruby test_user.rb --seed 7
+Run options: --seed 7
+
+# Running:
+
+F
+
+Finished in 0.000280s, 3571.4288 runs/s, 3571.4288 assertions/s.
+
+  1) Failure:
+UserTest#test_full_name [test_user.rb:10]:
+Expected: "Taro Yamada"
+  Actual: "Taro"
+
+1 runs, 1 assertions, 1 failures, 0 errors, 0 skips
+(exit 1)
+```
+$ clear
+$ cat .env
+DATABASE_URL=postgres://localhost/app_dev
+OPENAI_API_KEY=[demo value omitted]
+$ oops
+copied: $ cat .env (2 lines, 1 secrets masked)
+$ # what oops put on the clipboard:
+$ pbpaste
+```
+$ cat .env
+DATABASE_URL=postgres://localhost/app_dev
+OPENAI_API_KEY=[secret]
+```
+````
+
+</details>
+
 > **Claude Code を使っているなら:** `/plugin install oops --marketplace ysb3996-blip/oops` でプラグインを入れて、「なんで失敗したの？」と聞くだけです。失敗したコマンドと出力を、秘密をマスクした状態で Claude が自分で読むので、貼り付けも、Claude にコマンドを実行し直させることも要りません。[AI コーディングエージェントと使う](#ai-コーディングエージェントと使う)を参照してください。
 
 コマンドを実行して失敗した。その結果をチャットのアシスタントや Slack の同僚、GitHub の issue に見せたい。普通は、出力をドラッグで選択してコピーし、貼り付けて、コードフェンスを自分で付ける、という手間がかかります。oops なら 2 ステップです。
@@ -338,6 +396,42 @@ ERROR in ./src/app.ts
 ## AI コーディングエージェントと使う
 
 ![デモ: ruby test_user.rb が失敗する。Claude Code で「why did the test fail?」と聞くと、Claude が oops:err を読み込み、user.rb を開いて原因と直し方を答える](docs/demo-claude.gif)
+
+<details>
+<summary>同じデモをテキストで読む</summary>
+
+````console
+$ ruby test_user.rb --seed 7
+Run options: --seed 7
+
+# Running:
+
+F
+
+Finished in 0.000291s, 3436.4261 runs/s, 3436.4261 assertions/s.
+
+  1) Failure:
+UserTest#test_full_name [test_user.rb:6]:
+Expected: "Taro Yamada"
+  Actual: "Taro"
+
+1 runs, 1 assertions, 1 failures, 0 errors, 0 skips
+$ claude
+
+❯ why did the test fail?
+
+● Skill(oops:err)
+  └ Successfully loaded skill · 1 tool allowed
+  └ Allowed by auto mode
+
+  Read 1 file
+
+● test_full_name failed because User#full_name in user.rb returns only @first,
+  so it gave "Taro" instead of "Taro Yamada". The fix is to change it to
+  def full_name = "#{@first} #{@last}". I haven't made that change. Do you want me to?
+````
+
+</details>
 
 Claude Code のようにターミナルで動くコーディングエージェントは、起動したタブの環境変数を引き継いでシェルコマンドを実行します。そのため記録中のタブで起動すると、エージェント自身が `oops -p` を実行して、起動する前にそのタブで実行したコマンドと出力を、クリップボードと同じようにマスクした状態で読めます。貼り付けは要らず、エージェントがコマンドを実行し直す必要もありません。
 
