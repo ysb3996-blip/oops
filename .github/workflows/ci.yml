@@ -1,3 +1,4 @@
+# The macOS tests are in macos.yml.
 name: CI
 
 on:
@@ -12,8 +13,8 @@ concurrency:
 
 jobs:
   test:
-    name: ${{ matrix.os }} / Ruby ${{ matrix.ruby }}
-    runs-on: ${{ matrix.os }}
+    name: ubuntu-latest / Ruby ${{ matrix.ruby }}
+    runs-on: ubuntu-latest
     # id-token lets the Codecov upload sign in with OIDC instead of a stored token.
     permissions:
       contents: read
@@ -21,36 +22,22 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
         # Ruby 3.5 was released as 4.0 ("3.5" only matches 3.5.0-preview1).
         ruby: ["3.3", "3.4", "4.0"]
-        # macOS runners are scarce and often queue for long; the oldest and
-        # newest Ruby there are enough, the middle one runs on Linux only.
-        exclude:
-          - os: macos-latest
-            ruby: "3.4"
-          # A job that never gets a runner marks the whole run as failed, so
-          # pull requests use one macOS job and main runs both.
-          - os: macos-latest
-            ruby: ${{ github.event_name == 'pull_request' && '3.3' || '3.4' }}
     steps:
       - uses: actions/checkout@v7
       - name: Install zsh and fish
-        if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y zsh fish
-      - name: Install fish
-        if: runner.os == 'macOS'
-        run: brew install fish
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
       - run: bundle exec rake test
         env:
-          COVERAGE: ${{ matrix.os == 'ubuntu-latest' && matrix.ruby == '3.3' && '1' || '' }}
+          COVERAGE: ${{ matrix.ruby == '3.3' && '1' || '' }}
       # Pull requests from forks get no OIDC token, so a failed upload must not fail CI.
       - uses: codecov/codecov-action@v7
-        if: matrix.os == 'ubuntu-latest' && matrix.ruby == '3.3'
+        if: matrix.ruby == '3.3'
         with:
           files: coverage/coverage.xml
           disable_search: true
