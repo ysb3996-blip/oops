@@ -1,0 +1,38 @@
+# Separate from ci.yml because macOS runners are scarce: a job that never gets
+# one marks its whole run as failed, and that must not hide the Linux results.
+name: macOS
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# A new push to a pull request cancels its older run; runs on main are kept.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: macos-latest / Ruby ${{ matrix.ruby }}
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # To need fewer runners, pull requests test only the newest Ruby and
+        # main the oldest and the newest. The ones between run on Linux only.
+        ruby: ${{ fromJSON(github.event_name == 'pull_request' && '["4.0"]' || '["3.3", "4.0"]') }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install fish
+        run: brew install fish
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler-cache: true
+      - run: bundle exec rake test
+      - run: bundle exec rubocop
+      - run: gem build oops-cli.gemspec
