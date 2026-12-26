@@ -150,6 +150,16 @@
       "contributions": [
         "code"
       ]
+    },
+    {
+      "login": "root",
+      "name": "root",
+      "avatar_url": "https://avatars.githubusercontent.com/u/39401?v=4",
+      "profile": "https://github.com/root",
+      "contributions": [
+        "test",
+        "example"
+      ]
     }
   ],
   "commitType": "docs"
