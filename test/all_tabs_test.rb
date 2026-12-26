@@ -65,6 +65,8 @@ class AllTabsTest < Minitest::Test
   end
 
   def test_a_log_that_cannot_be_read_is_skipped
+    skip "root ignores file permissions" if Process.uid.zero?
+
     log("100000", rec(1, 10))
     File.chmod(0o000, log("110000", rec(1, 20)))
     assert_equal [10], all_tabs.last(5).map(&:ended_at)
