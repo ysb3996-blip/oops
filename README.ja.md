@@ -282,7 +282,7 @@ $ bundle exec rspec
 
 ### `--json`
 
-`oops --json` は、選んだコマンドを Markdown のブロックとしてコピーする代わりに、古い順の JSON 配列として標準出力へ書き出します。`N`・`err`・`-n`・`--show-secrets` と併用できます。`--github`・`--time`・`--output-only` は Markdown の形を変えるオプションなので、併用すると使い方の誤りになります。コマンド・ディレクトリ・出力は、クリップボードと同じように整えてマスクします。`output` の末尾に改行は付かず、`exit` は終了コード（成功なら `0`）、時刻はローカル時刻の ISO 8601 です（分からないときは `null`）。`running` は、まだ終わっていないコマンドだけ `true` で（[`--all-tabs`](#--all-tabs) を参照）、その `exit` と `ended_at` は `null` です。各項目の `secrets_masked` はコマンドと出力でマスクした秘密情報の件数です。`--show-secrets` を指定すると常に `0` になります。
+`oops --json` は、選んだコマンドを Markdown のブロックとしてコピーする代わりに、古い順の JSON 配列として標準出力へ書き出します。`N`・`err`・`pick`・`grep`・`-n`・`--all-tabs`・`--show-secrets` と併用できます。`--github`・`--time`・`--output-only` は Markdown の形を変えるオプションなので、併用すると使い方の誤りになります。コマンド・ディレクトリ・出力は、クリップボードと同じように整えてマスクします。`output` の末尾に改行は付かず、`exit` は終了コード（成功なら `0`）、時刻はローカル時刻の ISO 8601 です（分からないときは `null`）。`running` は、まだ終わっていないコマンドだけ `true` で（[`--all-tabs`](#--all-tabs) を参照）、その `exit` と `ended_at` は `null` です。各項目の `secrets_masked` はコマンドと出力でマスクした秘密情報の件数です。`--show-secrets` を指定すると常に `0` になります。
 
 ```json
 [
@@ -308,7 +308,7 @@ $ oops err --gist
 gist: https://gist.github.com/you/4f1e8c0b2d9a7e6f5c3b1a0d9e8f7c6b (1 line)
 ```
 
-oops 自身は GitHub とやり取りしません。[GitHub CLI](https://cli.github.com) の `gh gist create` を呼ぶので、`gh` を入れて、一度 `gh auth login` でログインしておく必要があります。gist の中身は `oops.md` という1ファイルで、説明欄には1つ目のコマンドの行が入ります。`N`・`err`・`-n`・`--github`・`--time`・`--output-only` と併用できます。
+oops 自身は GitHub とやり取りしません。[GitHub CLI](https://cli.github.com) の `gh gist create` を呼ぶので、`gh` を入れて、一度 `gh auth login` でログインしておく必要があります。gist の中身は `oops.md` という1ファイルで、説明欄には1つ目のコマンドの行が入ります。`N`・`err`・`pick`・`grep`・`-n`・`--all-tabs`・`--github`・`--time`・`--output-only` と併用できます。
 
 secret gist は一覧にも検索にも出ませんが、URL を知っていれば誰でも開けます。そのため秘密情報は必ずマスクします。`--show-secrets` を `--gist` と併用すると使い方の誤りになり、`--print`・`--json` との併用も同じです。要らなくなった gist は、gist.github.com か `gh gist delete` で消してください。クリップボードのツールが見つからないときも URL は表示し、コピーできなかったことを警告します。
 

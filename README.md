@@ -282,7 +282,7 @@ $ bundle exec rspec
 
 ### `--json`
 
-`oops --json` writes the selected commands to stdout as a JSON array, oldest first, instead of copying a Markdown block. It works with `N`, `err`, `-n` and `--show-secrets`; `--github`, `--time` and `--output-only` shape the Markdown and are a usage error with it. Command, directory and output are cleaned and masked as on the clipboard. `output` has no trailing newline, `exit` is the exit code (`0` on success), and the times are ISO 8601 in local time (`null` when unknown). `running` is `true` only for a command that has not finished (see [`--all-tabs`](#--all-tabs)); its `exit` and `ended_at` are `null`. Each item's `secrets_masked` counts secrets masked in its command and output. It is zero with `--show-secrets`. For example:
+`oops --json` writes the selected commands to stdout as a JSON array, oldest first, instead of copying a Markdown block. It works with `N`, `err`, `pick`, `grep`, `-n`, `--all-tabs` and `--show-secrets`; `--github`, `--time` and `--output-only` shape the Markdown and are a usage error with it. Command, directory and output are cleaned and masked as on the clipboard. `output` has no trailing newline, `exit` is the exit code (`0` on success), and the times are ISO 8601 in local time (`null` when unknown). `running` is `true` only for a command that has not finished (see [`--all-tabs`](#--all-tabs)); its `exit` and `ended_at` are `null`. Each item's `secrets_masked` counts secrets masked in its command and output. It is zero with `--show-secrets`. For example:
 
 ```json
 [
@@ -308,7 +308,7 @@ $ oops err --gist
 gist: https://gist.github.com/you/4f1e8c0b2d9a7e6f5c3b1a0d9e8f7c6b (1 line)
 ```
 
-oops does not talk to GitHub itself: it runs `gh gist create` from the [GitHub CLI](https://cli.github.com), so you need `gh` installed and logged in once with `gh auth login`. The gist holds one file, `oops.md`, and its description is the first command line. It works with `N`, `err`, `-n`, `--github`, `--time` and `--output-only`.
+oops does not talk to GitHub itself: it runs `gh gist create` from the [GitHub CLI](https://cli.github.com), so you need `gh` installed and logged in once with `gh auth login`. The gist holds one file, `oops.md`, and its description is the first command line. It works with `N`, `err`, `pick`, `grep`, `-n`, `--all-tabs`, `--github`, `--time` and `--output-only`.
 
 A secret gist is not listed or searchable, but anyone who has the URL can open it, so secrets are always masked: `--show-secrets` is a usage error with `--gist`, and so are `--print` and `--json`. Delete a gist you no longer need on gist.github.com or with `gh gist delete`. If no clipboard tool is found, the URL is still printed and oops warns that it was not copied.
 

@@ -4,6 +4,7 @@
 
 ## Unreleased
 
+- ドキュメント: `--json` と `--gist` が `pick`・`grep`・`--all-tabs` とも併用できることを README に書きました（[#184](https://github.com/ysb3996-blip/oops/issues/184)）。
 - ドキュメント: README の 2 つのデモに、コマンドと出力を自分のペースで読んだりコピーしたりできる折りたたみ式のテキスト版を追加しました（[#189](https://github.com/ysb3996-blip/oops/issues/189)）。
 - 修正: RubyGems APIキー（`rubygems_` のあとに16進48桁）も、npmトークンと同じように秘密情報として伏せるようにしました（[#185](https://github.com/ysb3996-blip/oops/issues/185)）。[@kanalia7355](https://github.com/kanalia7355) さんによる貢献（[#197](https://github.com/ysb3996-blip/oops/pull/197)）。
 - 追加: 設定ファイルの知らないキーが既知のキーに近いとき、サブコマンドの打ち間違いと同じように、そのキーを示すようにしました（`unknown key: clipbord (did you mean clipboard?)`。コピー時の標準エラーと `oops doctor` に表示されます）。近いキーが無いときの警告はこれまでどおりです（[#145](https://github.com/ysb3996-blip/oops/issues/145)）。[@MentalOfCrow](https://github.com/MentalOfCrow) さんによる貢献（[#178](https://github.com/ysb3996-blip/oops/pull/178)）。
