@@ -565,6 +565,7 @@ rbenv rehash                         # rbenv を使う場合のみ
     </tr>
     <tr>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/kanalia7355"><img src="https://avatars.githubusercontent.com/u/176662401?v=4&size=80" width="80px" height="80px" alt="金糸雀"/><br /><sub><b>金糸雀</b></sub></a><br /><a href="https://github.com/ysb3996-blip/oops/commits?author=kanalia7355" title="Code">💻</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/root"><img src="https://avatars.githubusercontent.com/u/39401?v=4&size=80" width="80px" height="80px" alt="root"/><br /><sub><b>root</b></sub></a><br /><a href="https://github.com/ysb3996-blip/oops/commits?author=root" title="Tests">⚠️</a> <a href="#example-root" title="Examples">💡</a></td>
     </tr>
   </tbody>
 </table>
