@@ -8,6 +8,64 @@ Copy the last shell command and its output to the clipboard, ready to paste. Or 
 
 ![Demo: a test fails, oops copies the command and its output, a comment line and pbpaste show what is on the clipboard; then cat .env, oops, and the API key is shown as [secret]](docs/demo.gif)
 
+<details>
+<summary>The same demo as text</summary>
+
+````console
+$ ruby test_user.rb --seed 7
+Run options: --seed 7
+
+# Running:
+
+F
+
+Finished in 0.000280s, 3571.4288 runs/s, 3571.4288 assertions/s.
+
+  1) Failure:
+UserTest#test_full_name [test_user.rb:10]:
+Expected: "Taro Yamada"
+  Actual: "Taro"
+
+1 runs, 1 assertions, 1 failures, 0 errors, 0 skips
+$ oops
+copied: $ ruby test_user.rb --seed 7 (14 lines)
+$ # what oops put on the clipboard:
+$ pbpaste
+```
+$ ruby test_user.rb --seed 7
+Run options: --seed 7
+
+# Running:
+
+F
+
+Finished in 0.000280s, 3571.4288 runs/s, 3571.4288 assertions/s.
+
+  1) Failure:
+UserTest#test_full_name [test_user.rb:10]:
+Expected: "Taro Yamada"
+  Actual: "Taro"
+
+1 runs, 1 assertions, 1 failures, 0 errors, 0 skips
+(exit 1)
+```
+$ clear
+$ cat .env
+DATABASE_URL=postgres://localhost/app_dev
+OPENAI_API_KEY=[demo value omitted]
+$ oops
+copied: $ cat .env (2 lines, 1 secrets masked)
+$ # what oops put on the clipboard:
+$ pbpaste
+```
+$ cat .env
+DATABASE_URL=postgres://localhost/app_dev
+OPENAI_API_KEY=[secret]
+```
+````
+
+</details>
+
 > **Using Claude Code?** Install the plugin with `/plugin install oops --marketplace ysb3996-blip/oops`, then ask "why did that fail?". Claude reads the failed command and its output itself, with secrets masked, so you neither paste it nor have Claude run it again. See [With AI coding agents](#with-ai-coding-agents).
 
 You ran a command and it failed. You want to show it to a chat assistant, a teammate on Slack, or a GitHub issue. Normally that means dragging to select the output, copying, pasting, and adding the code fences yourself. With oops it is two steps:
@@ -338,6 +396,42 @@ A closed tab's log is kept until it is older than [`retention_days`](#configurat
 ## With AI coding agents
 
 ![Demo: ruby test_user.rb fails; in Claude Code, asking "why did the test fail?" makes Claude load oops:err, read user.rb and name the cause and the fix](docs/demo-claude.gif)
+
+<details>
+<summary>The same demo as text</summary>
+
+````console
+$ ruby test_user.rb --seed 7
+Run options: --seed 7
+
+# Running:
+
+F
+
+Finished in 0.000291s, 3436.4261 runs/s, 3436.4261 assertions/s.
+
+  1) Failure:
+UserTest#test_full_name [test_user.rb:6]:
+Expected: "Taro Yamada"
+  Actual: "Taro"
+
+1 runs, 1 assertions, 1 failures, 0 errors, 0 skips
+$ claude
+
+❯ why did the test fail?
+
+● Skill(oops:err)
+  └ Successfully loaded skill · 1 tool allowed
+  └ Allowed by auto mode
+
+  Read 1 file
+
+● test_full_name failed because User#full_name in user.rb returns only @first,
+  so it gave "Taro" instead of "Taro Yamada". The fix is to change it to
+  def full_name = "#{@first} #{@last}". I haven't made that change. Do you want me to?
+````
+
+</details>
 
 A coding agent that runs in your terminal, such as Claude Code, starts its shell commands with the environment of the tab you started it in. In a recorded tab it can therefore run `oops -p` itself and read the commands you ran there before starting it, with their output, masked as on the clipboard. You do not paste anything, and the agent does not run the command again.
 
