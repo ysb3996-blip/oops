@@ -4,6 +4,7 @@
 
 ## Unreleased
 
+- 修正: Twilio APIキーSID（`SK` のあとに16進32桁）も秘密情報として伏せるようにしました。アカウントSID（`AC...`）は、アカウントを示すもので秘密そのものではないため、これまでどおり表示されます（[#15](https://github.com/ysb3996-blip/oops/issues/15)）。
 - 変更: `oops status` が必要なファイルだけを読み込むようになり、これを呼ぶプロンプトが速くなりました。出力と終了コードは変わりません（[#188](https://github.com/ysb3996-blip/oops/issues/188)）。[@ReeceHarding](https://github.com/ReeceHarding) さんによる貢献（[#209](https://github.com/ysb3996-blip/oops/pull/209)）。
 - 追加: `oops` のコマンド、オプション、`oops init` のあとのシェル名を、zsh・bash・fish で Tab 補完できるようにしました。`oops init` の行に含まれるので、ほかに入れるものはありません。更新後は新しいタブを開いてください（[#47](https://github.com/ysb3996-blip/oops/issues/47)）。[@Kartikey22196](https://github.com/Kartikey22196) さんによる貢献（[#211](https://github.com/ysb3996-blip/oops/pull/211)）。
 - ドキュメント: `--json` と `--gist` が `pick`・`grep`・`--all-tabs` とも併用できることを README に書きました（[#184](https://github.com/ysb3996-blip/oops/issues/184)）。[@Kartikey22196](https://github.com/Kartikey22196) さんによる貢献（[#206](https://github.com/ysb3996-blip/oops/pull/206)）。

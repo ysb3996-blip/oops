@@ -4,6 +4,7 @@ English | [日本語](CHANGELOG.ja.md)
 
 ## Unreleased
 
+- Fixed: Twilio API key SIDs (`SK` followed by 32 hexadecimal digits) are now masked as secrets. An account SID (`AC...`) stays visible, since it names the account rather than acting as the secret ([#15](https://github.com/ysb3996-blip/oops/issues/15)).
 - Changed: `oops status` loads only the files it needs, so a prompt that calls it is faster. Its output and exit codes are the same ([#188](https://github.com/ysb3996-blip/oops/issues/188)). Contributed by [@ReeceHarding](https://github.com/ReeceHarding) in [#209](https://github.com/ysb3996-blip/oops/pull/209).
 - Added: tab completion for the `oops` commands, their options and the shell names after `oops init`, in zsh, bash and fish. It comes with the `oops init` line, so there is nothing else to install; open a new tab after the update ([#47](https://github.com/ysb3996-blip/oops/issues/47)). Contributed by [@Kartikey22196](https://github.com/Kartikey22196) in [#211](https://github.com/ysb3996-blip/oops/pull/211).
 - Docs: the README says that `--json` and `--gist` also work with `pick`, `grep` and `--all-tabs` ([#184](https://github.com/ysb3996-blip/oops/issues/184)). Contributed by [@Kartikey22196](https://github.com/Kartikey22196) in [#206](https://github.com/ysb3996-blip/oops/pull/206).

@@ -30,7 +30,8 @@ module Oops
       /\bAIza[0-9A-Za-z_-]{35}/, # Google API keys
       /(?<![A-Za-z0-9_-])SG\.[A-Za-z0-9_-]{22}\.[A-Za-z0-9_-]{43}(?![A-Za-z0-9_-])/, # SendGrid API keys
       /\bnpm_[A-Za-z0-9]{36}/, # npm tokens
-      /(?<![A-Za-z0-9_])rubygems_[0-9a-f]{48}(?![A-Za-z0-9_])/ # RubyGems API keys
+      /(?<![A-Za-z0-9_])rubygems_[0-9a-f]{48}(?![A-Za-z0-9_])/, # RubyGems API keys
+      /(?<![A-Za-z0-9_])SK[0-9a-f]{32}(?![A-Za-z0-9_])/ # Twilio API key SIDs
     ].freeze
 
     # A word that holds a quote or a backslash. The lookbehind lets it start
