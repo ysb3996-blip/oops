@@ -17,6 +17,7 @@ English | [日本語](CHANGELOG.ja.md)
 - Fixed: `--gist` no longer waits past its time limit when `gh` stops before reading a large output, or when a process that `gh` started keeps running after `gh` has exited.
 - Docs: the README says that commands chained with `;`, `&&` or `||` on one line are recorded as one command, with the exit code of the last one that ran ([#7](https://github.com/ysb3996-blip/oops/issues/7)). Contributed by [@lejeprince](https://github.com/lejeprince) in [#192](https://github.com/ysb3996-blip/oops/pull/192).
 - Docs: the README has an Uninstall section that covers every way to install oops ([#148](https://github.com/ysb3996-blip/oops/issues/148)). Contributed by [@lejeprince](https://github.com/lejeprince) in [#194](https://github.com/ysb3996-blip/oops/pull/194).
+- Docs: the README has an Update section that covers every way to install oops, and says why to open a new tab afterwards ([#149](https://github.com/ysb3996-blip/oops/issues/149)).
 
 ## 0.10.0 - 2026-12-24
 

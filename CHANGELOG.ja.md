@@ -17,6 +17,7 @@
 - 修正: `--gist` が、`gh` が大きな出力を読む前に止まったときや、`gh` の終了後もそこから起動されたプロセスが残っているときに、制限時間を超えて待たないようにしました。
 - ドキュメント: 1 行で `;`・`&&`・`||` でつないだコマンドは 1 つのコマンドとして記録され、終了コードは最後に実行されたコマンドのものになることを README に書きました（[#7](https://github.com/ysb3996-blip/oops/issues/7)）。[@lejeprince](https://github.com/lejeprince) さんによる貢献（[#192](https://github.com/ysb3996-blip/oops/pull/192)）。
 - ドキュメント: README にアンインストールの節を足しました。すべてのインストール方法に対応しています（[#148](https://github.com/ysb3996-blip/oops/issues/148)）。[@lejeprince](https://github.com/lejeprince) さんによる貢献（[#194](https://github.com/ysb3996-blip/oops/pull/194)）。
+- ドキュメント: README に更新の節を足しました。すべてのインストール方法に対応し、更新後に新しいタブを開く理由も書いています（[#149](https://github.com/ysb3996-blip/oops/issues/149)）。
 
 ## 0.10.0 - 2026-12-24
 
