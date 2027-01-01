@@ -170,6 +170,21 @@ oops init fish | source
 
 1 つのシェルだけ oops を無効にするには、`OOPS_DISABLE=1`（例: `OOPS_DISABLE=1 zsh`）を付けて起動します。スニペットは何もしなくなります。
 
+## 更新
+
+入れたときと同じ方法で更新します。
+
+- gem: `gem update oops-cli`。入れた Ruby ごとに 1 回ずつ実行します（rbenv なら続けて `rbenv rehash`）。
+- Homebrew: `brew update && brew upgrade oops`。
+- antidote: `antidote update`（すべてのプラグインが更新されます）。
+- zinit: `zinit update ysb3996-blip/oops`。
+- Oh My Zsh: `omz update` は自分で足したプラグインを更新しないので、clone で pull します（`git -C "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/oops" pull`）。
+- 手動で clone した場合: `git -C ~/.oops pull`。
+- fisher: `fisher update ysb3996-blip/oops`。更新されるのは小さなプラグインのファイルだけです。oops 本体は、上の gem か Homebrew の方法で更新してください。
+- Claude Code プラグイン: シェルで `claude plugin update oops@oops` を実行し、すでに開いている Claude Code では `/reload-plugins` を実行します。oops 本体の更新とは別です。
+
+そのあと**新しいタブを開いてください**。すでに開いているタブは、閉じるまで起動時の記録用プログラム（`oops record`）を動かし続けます。`exec zsh` では足りません。シェルは起動し直されますが、古い記録用プログラムは残ります。`oops --version` では見分けられません。古いタブでも新しいバージョンが表示されますが、そのタブの記録用プログラムは古いままです。
+
 ## アンインストール
 
 次の順で外します。先に gem を外すとシェルの行が残り、シェルの起動のたびに `command not found` のエラーが出ます。

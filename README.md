@@ -170,6 +170,21 @@ If something looks wrong, run `oops doctor`. It reports whether this tab is reco
 
 To turn oops off for one shell, start it with `OOPS_DISABLE=1` (for example `OOPS_DISABLE=1 zsh`). The snippet then does nothing.
 
+## Update
+
+Update oops the way you installed it:
+
+- gem: `gem update oops-cli`, once per Ruby you installed it into (with rbenv, follow with `rbenv rehash`).
+- Homebrew: `brew update && brew upgrade oops`.
+- antidote: `antidote update` (updates all your plugins).
+- zinit: `zinit update ysb3996-blip/oops`.
+- Oh My Zsh: `omz update` does not update custom plugins, so pull the clone: `git -C "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins/oops" pull`.
+- cloned by hand: `git -C ~/.oops pull`.
+- fisher: `fisher update ysb3996-blip/oops`. This updates only the small plugin file; update oops itself with the gem or Homebrew line above.
+- Claude Code plugin: run `claude plugin update oops@oops` in your shell, then `/reload-plugins` in Claude Code sessions that are already open. This is separate from oops itself.
+
+Then **open a new tab**. A tab that is already open keeps running the recorder (`oops record`) it started with until it is closed. `exec zsh` is not enough: it restarts the shell, but the old recorder stays. Do not go by `oops --version` here: it shows the new version in an old tab too, while that tab's recorder is still the old one.
+
 ## Uninstall
 
 Remove oops in this order. Removing the gem first leaves the shell line behind, and the shell then prints a `command not found` error at every start.
