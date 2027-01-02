@@ -248,6 +248,21 @@ class SecretsTest < Minitest::Test
     end
   end
 
+  def test_twilio_api_key_sids_masked
+    token = "SK#{'a1b2c3d4' * 4}"
+    assert_equal ["[secret]", 1], mask(token)
+    assert_equal ["credential [secret] set", 1], mask("credential #{token} set")
+  end
+
+  def test_twilio_api_key_sid_near_misses_kept
+    token = "SK#{'a1b2c3d4' * 4}"
+    # An account SID (AC...) names the account; it is not the secret itself.
+    ["SK#{'a' * 31}", "SK#{'a' * 33}", "SK#{'g' * 32}", "AC#{'a1b2c3d4' * 4}",
+     "pre#{token}", "#{token}_suffix"].each do |text|
+      assert_equal [text, 0], mask(text)
+    end
+  end
+
   def test_shopify_access_tokens_masked
     %w[shpat shpca shppa].each do |prefix|
       token = "#{prefix}_#{'Ab12' * 8}"
@@ -387,6 +402,7 @@ class SecretsTest < Minitest::Test
      "SG.#{'A' * 22}.#{'B' * 100_000}",
      "shpat_#{'a' * 100_000}_suffix",
      "rubygems_#{'a' * 100_000}_suffix",
+     "SK#{'a' * 100_000}_suffix",
      "sntrys_eyJ#{'A' * 100_000}_#{'x' * 43}",
      "MTIzNDU2Nzg5MDEyMzQ1Njc4.Ab12Cd.#{'x' * 100_000}",
      %(ghp_"#{'a' * 100_000}"), %("'\\#{'a' * 100_000}), %(a" ),
