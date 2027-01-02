@@ -76,6 +76,7 @@ module Oops
         (?<secret>(?![-\[])(?(<q>)(?>\\.|(?!\k<q>)[^\\\n])++|[^\s"']+))\k<q>?/ix,
       /\bcurl\b[^\n|;&]{0,200}?\s(?:-u|--user)[ \t]+(?<secret>[^\s:]+:\S+)/,
       /\bmysql(?:dump|admin|pump)?\b[^\n|;&]{0,200}?\s-p(?<secret>[^\s"']+)/,
+      /\bsshpass[ \t]+-p[ \t]*(?<secret>\S+)/,
       /\bdocker\b[^\n|;&]{0,200}?\blogin\b[^\n|;&]{0,200}?\s(?:-p|--password)[ \t]+(?<secret>\S+)/,
       # name containing key/token/secret/password/passwd/pwd, then = or :
       # Quoted values run to the matching closing quote (backslash escapes

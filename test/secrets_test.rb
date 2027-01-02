@@ -337,9 +337,20 @@ class SecretsTest < Minitest::Test
     assert_equal ["docker login -u me -p [secret] r.io", 1], mask("docker login -u me -p hunter2 r.io")
   end
 
+  def test_sshpass_password_option
+    assert_equal ["sshpass -p [secret] ssh me@host", 1], mask("sshpass -p hunter2 ssh me@host")
+    assert_equal ["sshpass -p[secret] ssh me@host", 1], mask("sshpass -phunter2 ssh me@host")
+  end
+
+  def test_sshpass_other_options_and_ssh_port_stay
+    ["sshpass -f file ssh host", "sshpass -e ssh host", "sshpass -e ssh -p 2222 host"].each do |line|
+      assert_equal [line, 0], mask(line)
+    end
+  end
+
   def test_keyword_stuffed_lines_stay_linear
     ["key" * 30_000, "x.pwd." * 5_000, "token_" * 20_000, "curl " * 40_000, "mysql " * 40_000,
-     "docker login " * 20_000, "a" * 200_000,
+     "docker login " * 20_000, "sshpass " * 40_000, "a" * 200_000,
      "a@1." * 50_000, "a.b@" * 50_000].each do |text|
       assert_linear_masking(text)
     end

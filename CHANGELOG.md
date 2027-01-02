@@ -4,6 +4,7 @@ English | [日本語](CHANGELOG.ja.md)
 
 ## Unreleased
 
+- Fixed: the password in `sshpass -p hunter2 ...` and `sshpass -phunter2 ...` is now masked. `sshpass -f`, `-e` and the `-p` port of the `ssh` that follows stay as they are ([#218](https://github.com/ysb3996-blip/oops/issues/218)). Contributed by [@rajumuke-dev](https://github.com/rajumuke-dev).
 - Changed: `oops status` loads only the files it needs, so a prompt that calls it is faster. Its output and exit codes are the same ([#188](https://github.com/ysb3996-blip/oops/issues/188)). Contributed by [@ReeceHarding](https://github.com/ReeceHarding) in [#209](https://github.com/ysb3996-blip/oops/pull/209).
 - Added: tab completion for the `oops` commands, their options and the shell names after `oops init`, in zsh, bash and fish. It comes with the `oops init` line, so there is nothing else to install; open a new tab after the update ([#47](https://github.com/ysb3996-blip/oops/issues/47)). Contributed by [@Kartikey22196](https://github.com/Kartikey22196) in [#211](https://github.com/ysb3996-blip/oops/pull/211).
 - Docs: the README says that `--json` and `--gist` also work with `pick`, `grep` and `--all-tabs` ([#184](https://github.com/ysb3996-blip/oops/issues/184)). Contributed by [@Kartikey22196](https://github.com/Kartikey22196) in [#206](https://github.com/ysb3996-blip/oops/pull/206).
