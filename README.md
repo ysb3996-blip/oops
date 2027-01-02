@@ -408,7 +408,7 @@ A closed tab's log is kept until it is older than [`retention_days`](#configurat
 
 ### `oops status`
 
-`oops status` prints `recording`, `paused` or `off` (this shell is not recorded, or its log was deleted) and exits `0` only when recording. It prints no error, so a prompt or script can call it, for example with a [starship custom module](https://starship.rs/config/#custom-commands). Each call starts Ruby, which takes roughly 0.1 to 0.2 seconds; `oops doctor` tells more when the answer is `off`.
+`oops status` prints `recording`, `paused` or `off` (this shell is not recorded, or its log was deleted) and exits `0` only when recording. It prints no error, so a prompt or script can call it, for example with a [starship custom module](https://starship.rs/config/#custom-commands). Each call starts Ruby, which usually takes well under 0.1 seconds; `oops doctor` tells more when the answer is `off`.
 
 ## With AI coding agents
 
