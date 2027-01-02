@@ -604,7 +604,7 @@ bin/setup                   # checks Ruby, zsh and bash, installs gems, runs the
 
 `bin/setup` is the same as `bundle install` followed by `bundle exec rake`. `bundle exec rake` runs the whole test suite (about 30 seconds) and then rubocop (style check); `bundle exec rake test` and `bundle exec rubocop` run them one at a time.
 
-CI runs both on Ubuntu and macOS with Ruby 3.3, 3.4 and 4.0, builds the gem, and runs shellcheck on the bash snippet (`shellcheck -S warning lib/oops/shell/oops.bash bin/setup`, if you have it). Before opening a pull request, run:
+CI runs both on Ubuntu with Ruby 3.3, 3.4, 4.0 and 4.1 and on macOS with Ruby 3.3 and 4.1, builds the gem, and runs shellcheck on the bash snippet (`shellcheck -S warning lib/oops/shell/oops.bash bin/setup`, if you have it). Before opening a pull request, run:
 
 ```sh
 bundle exec rake && gem build oops-cli.gemspec
