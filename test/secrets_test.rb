@@ -285,6 +285,23 @@ class SecretsTest < Minitest::Test
     end
   end
 
+  def test_pypi_api_tokens_masked
+    token = "pypi-AgEIcHlwaS5vcmc#{'Ab1-_x' * 12}" # Synthetic; no real credential in source control.
+    test_token = "pypi-AgENdGVzdC5weXBpLm9yZw#{'Ab1-_x' * 12}"
+    assert_equal ["[secret]", 1], mask(token)
+    assert_equal ["upload with [secret] done", 1], mask("upload with #{token} done")
+    assert_equal ["[secret]", 1], mask(test_token)
+    assert_equal ["[secret]", 1], mask("pypi-AgEIcHlwaS5vcmc#{'a' * 1000}")
+  end
+
+  def test_pypi_api_token_near_misses_kept
+    token = "pypi-AgEIcHlwaS5vcmc#{'a' * 60}"
+    ["pypi-publish", "pypi-AgEIcHlwaS5vcmc#{'a' * 49}", "pypi-AgEIcHlwaS5vcmc#{'a' * 1001}",
+     "pypi-AgEIcHlwaS5vcmX#{'a' * 60}", "not#{token}", "my-#{token}"].each do |text|
+      assert_equal [text, 0], mask(text)
+    end
+  end
+
   def test_sendgrid_api_keys_masked
     token = "SG.#{'Ab1_' * 5}Q-." + "#{'Cd4-' * 10}x_7"
     assert_equal ["[secret]", 1], mask(token)
@@ -385,6 +402,7 @@ class SecretsTest < Minitest::Test
      "ntn_#{'A' * 100_000}",
      "secret_#{'A' * 100_000}",
      "SG.#{'A' * 22}.#{'B' * 100_000}",
+     "pypi-AgEIcHlwaS5vcmc#{'A' * 100_000}",
      "shpat_#{'a' * 100_000}_suffix",
      "rubygems_#{'a' * 100_000}_suffix",
      "sntrys_eyJ#{'A' * 100_000}_#{'x' * 43}",
