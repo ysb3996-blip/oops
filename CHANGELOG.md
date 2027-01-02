@@ -2,6 +2,10 @@
 
 English | [日本語](CHANGELOG.ja.md)
 
+## Unreleased
+
+- Docs: the README says that `oops status` usually takes well under 0.1 seconds ([#221](https://github.com/ysb3996-blip/oops/issues/221)).
+
 ## 0.11.0 - 2027-01-03
 
 - Changed: `oops status` loads only the files it needs, so a prompt that calls it is faster. Its output and exit codes are the same ([#188](https://github.com/ysb3996-blip/oops/issues/188)). Contributed by [@ReeceHarding](https://github.com/ReeceHarding) in [#209](https://github.com/ysb3996-blip/oops/pull/209).
