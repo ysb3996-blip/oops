@@ -2,7 +2,7 @@
 
 [English](CHANGELOG.md) | 日本語
 
-## Unreleased
+## 0.11.0 - 2027-01-03
 
 - 変更: `oops status` が必要なファイルだけを読み込むようになり、これを呼ぶプロンプトが速くなりました。出力と終了コードは変わりません（[#188](https://github.com/ysb3996-blip/oops/issues/188)）。[@ReeceHarding](https://github.com/ReeceHarding) さんによる貢献（[#209](https://github.com/ysb3996-blip/oops/pull/209)）。
 - 追加: `oops` のコマンド、オプション、`oops init` のあとのシェル名を、zsh・bash・fish で Tab 補完できるようにしました。`oops init` の行に含まれるので、ほかに入れるものはありません。更新後は新しいタブを開いてください（[#47](https://github.com/ysb3996-blip/oops/issues/47)）。[@Kartikey22196](https://github.com/Kartikey22196) さんによる貢献（[#211](https://github.com/ysb3996-blip/oops/pull/211)）。
