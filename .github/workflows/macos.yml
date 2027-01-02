@@ -22,8 +22,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # To need fewer runners, pull requests test only the newest Ruby and
-        # main the oldest and the newest. The ones between run on Linux only.
+        # To need fewer runners, pull requests test only Ruby 4.0 and main
+        # 3.3 and 4.0. The other versions run on Linux only.
         ruby: ${{ fromJSON(github.event_name == 'pull_request' && '["4.0"]' || '["3.3", "4.0"]') }}
     steps:
       - uses: actions/checkout@v7
