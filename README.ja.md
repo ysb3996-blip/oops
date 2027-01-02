@@ -604,7 +604,7 @@ bin/setup                   # Ruby・zsh・bash を確認し、gem を入れて�
 
 `bin/setup` は、`bundle install` のあとに `bundle exec rake` を実行するのと同じです。`bundle exec rake` はテスト全体（約 30 秒）を実行したあと rubocop（スタイルのチェック）を実行します。`bundle exec rake test` と `bundle exec rubocop` で、1 つずつ実行することもできます。
 
-CI は Ubuntu では Ruby 3.3・3.4・4.0・4.1、macOS では Ruby 3.3・4.0 を使ってこの 2 つを実行し、gem のビルドと、bash スニペットへの shellcheck（`shellcheck -S warning lib/oops/shell/oops.bash bin/setup`。手元に入れていれば実行できます）も行います。プルリクエストを出す前に、次を実行してください。
+CI は Ubuntu では Ruby 3.3・3.4・4.0・4.1、macOS では Ruby 3.3・4.1 を使ってこの 2 つを実行し、gem のビルドと、bash スニペットへの shellcheck（`shellcheck -S warning lib/oops/shell/oops.bash bin/setup`。手元に入れていれば実行できます）も行います。プルリクエストを出す前に、次を実行してください。
 
 ```sh
 bundle exec rake && gem build oops-cli.gemspec
